@@ -1,0 +1,98 @@
+{
+  "id": "w8-m1",
+  "world": 8,
+  "type": "learn",
+  "title": "Smooth Moves",
+  "goal": "Tune the gain so Vector follows the line to the green pad.",
+  "goalPictures": [
+    "line",
+    "motor",
+    "pad:green"
+  ],
+  "skill": "Proportional control",
+  "learned": "A big error gives a big correction, and a small error gives a small one. That is proportional control.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 20, "y": 108, "heading": 90 },
+  "objects": [
+    { "type": "pad", "color": "green", "x": 170, "y": 24, "w": 24, "h": 24 }
+  ],
+  "commands": [
+    "set_motors",
+    "light",
+    "color",
+    "log"
+  ],
+  "success": [
+    { "check": "onColor", "color": "green" }
+  ],
+  "stars": {
+    "maxBlocks": 6,
+    "bonus": { "check": "timeUnder", "seconds": 8 },
+    "bonusText": "Finish each round in under 8 seconds."
+  },
+  "hints": [
+    "With a gain of 0, the error changes nothing. What does Vector do?",
+    "Try a small gain and look at the graph. Does the error swing a lot, or settle near 0?",
+    "A gain between 0.2 and 1 is a good place to start. If Vector leaves the line, is the gain too small or too big?"
+  ],
+  "referenceSolution": [
+    "gain = 0.5",
+    "while robot.color() != \"green\":",
+    "    error = robot.light() - 50",
+    "    robot.log(\"error\", error)",
+    "    robot.set_motors(40 + error * gain, 40 - error * gain)",
+    "robot.set_motors(0, 0)"
+  ],
+  "bonusSolution": [
+    "gain = 0.7",
+    "while robot.color() != \"green\":",
+    "    error = robot.light() - 50",
+    "    robot.log(\"error\", error)",
+    "    robot.set_motors(65 + error * gain, 65 - error * gain)",
+    "robot.set_motors(0, 0)"
+  ],
+  "starter": [
+    "gain = 0",
+    "while robot.color() != \"green\":",
+    "    error = robot.light() - 50",
+    "    robot.log(\"error\", error)",
+    "    robot.set_motors(40 + error * gain, 40 - error * gain)",
+    "robot.set_motors(0, 0)"
+  ],
+  "lines": [
+    [
+      [10, 110],
+      [50, 110],
+      [80, 100],
+      [100, 75],
+      [120, 50],
+      [150, 38],
+      [182, 36]
+    ]
+  ],
+  "noise": { "seed": 41, "sensor": 2 },
+  "moreRounds": [
+    {
+      "start": { "x": 20, "y": 28, "heading": 90 },
+      "lines": [
+        [
+          [10, 30],
+          [50, 30],
+          [80, 45],
+          [95, 75],
+          [115, 98],
+          [150, 106],
+          [182, 106]
+        ]
+      ],
+      "objects": [
+        { "type": "pad", "color": "green", "x": 170, "y": 94, "w": 24, "h": 24 }
+      ],
+      "noise": { "seed": 42, "sensor": 2 }
+    }
+  ]
+}

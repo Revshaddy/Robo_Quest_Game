@@ -1,0 +1,134 @@
+{
+  "id": "w8-m5",
+  "world": 8,
+  "type": "build",
+  "title": "Pick Your Guide",
+  "goal": "Choose a sensor. Get through the open gate to the green pad.",
+  "goalPictures": [
+    "lineSensor",
+    "laserScanner",
+    "pad:green"
+  ],
+  "skill": "Choosing a strategy",
+  "learned": "A line is easy to follow. A scan needs more thinking, but works without a line.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 100, "y": 0, "w": 8, "h": 20 },
+    { "type": "wall", "x": 100, "y": 60, "w": 8, "h": 80 },
+    { "type": "pad", "color": "green", "x": 156, "y": 56, "w": 28, "h": 28 }
+  ],
+  "commands": [
+    "set_motors",
+    "drive_cm",
+    "turn_deg",
+    "light",
+    "scan",
+    "color",
+    "heading",
+    "log",
+    "wait"
+  ],
+  "success": [
+    { "check": "onColor", "color": "green" }
+  ],
+  "stars": {
+    "maxBlocks": 12,
+    "bonus": { "check": "batteryLeft", "min": 55 },
+    "bonusText": "Finish each round with at least 55 battery left."
+  },
+  "hints": [
+    "The open gate changes in each round. How could each sensor find it?",
+    "The line always leads through the open gate. The scanner can compare the space on the left and on the right, but each scan uses 12 battery.",
+    "With the scanner: compare view[-30] and view[30]. The bigger one points at the gate. How do you drive through it?"
+  ],
+  "referenceSolution": [
+    "while robot.color() != \"green\":",
+    "    error = robot.light() - 50",
+    "    robot.set_motors(40 + error * 0.6, 40 - error * 0.6)",
+    "robot.set_motors(0, 0)"
+  ],
+  "bonusSolution": [
+    "while robot.color() != \"green\":",
+    "    error = robot.light() - 50",
+    "    robot.set_motors(40 + error * 0.6, 40 - error * 0.6)",
+    "robot.set_motors(0, 0)"
+  ],
+  "lines": [
+    [
+      [20, 72],
+      [45, 72],
+      [75, 40],
+      [125, 40],
+      [150, 72],
+      [184, 72]
+    ]
+  ],
+  "noise": { "seed": 81, "sensor": 1.5, "drive": 0.005, "turn": 0.5 },
+  "moreRounds": [
+    {
+      "objects": [
+        { "type": "wall", "x": 100, "y": 0, "w": 8, "h": 80 },
+        { "type": "wall", "x": 100, "y": 120, "w": 8, "h": 20 },
+        { "type": "pad", "color": "green", "x": 156, "y": 56, "w": 28, "h": 28 }
+      ],
+      "lines": [
+        [
+          [20, 72],
+          [45, 72],
+          [75, 100],
+          [125, 100],
+          [150, 72],
+          [184, 72]
+        ]
+      ],
+      "noise": { "seed": 82, "sensor": 1.5, "drive": 0.005, "turn": 0.5 }
+    }
+  ],
+  "build": {
+    "battery": 230,
+    "slots": [
+      {
+        "id": "guide",
+        "options": [
+          "lineSensor",
+          "laserScanner"
+        ]
+      }
+    ],
+    "solutions": [
+      {
+        "build": {
+          "guide": "lineSensor"
+        },
+        "program": [
+          "while robot.color() != \"green\":",
+          "    error = robot.light() - 50",
+          "    robot.set_motors(40 + error * 0.6, 40 - error * 0.6)",
+          "robot.set_motors(0, 0)"
+        ]
+      },
+      {
+        "build": {
+          "guide": "laserScanner"
+        },
+        "program": [
+          "view = robot.scan()",
+          "side = 1",
+          "if view[-30] > view[30]:",
+          "    side = -1",
+          "robot.turn_deg(90 * side)",
+          "robot.drive_cm(30)",
+          "robot.turn_deg(-90 * side)",
+          "robot.drive_cm(140)",
+          "robot.turn_deg(-90 * side)",
+          "robot.drive_cm(30)"
+        ]
+      }
+    ]
+  }
+}

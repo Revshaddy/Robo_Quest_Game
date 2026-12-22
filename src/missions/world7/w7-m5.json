@@ -1,0 +1,91 @@
+{
+  "id": "w7-m5",
+  "world": 7,
+  "type": "build",
+  "title": "Pick Your Motors",
+  "goal": "Choose motors. Get through the gate to the charger.",
+  "goalPictures": [
+    "racingMotors",
+    "steadyMotors",
+    "charger"
+  ],
+  "skill": "Choosing motors",
+  "learned": "Steady motors are simple to control. Racing motors are fast, but they need correcting.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 20, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "charger", "x": 170, "y": 70 },
+    { "type": "wall", "x": 100, "y": 0, "w": 10, "h": 50 },
+    { "type": "wall", "x": 100, "y": 90, "w": 10, "h": 50 }
+  ],
+  "commands": [
+    "set_motors",
+    "wait",
+    "encoder_left",
+    "encoder_right",
+    "log"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "batteryLeft", "min": 3 },
+    "bonusText": "Finish with at least 3 battery left."
+  },
+  "hints": [
+    "The battery drains every second. Which motors spend less time driving?",
+    "Steady motors go almost straight. Racing motors pull to the right, so the program must correct them.",
+    "At full power, steady motors move about 24 cm each second. How many seconds do they need for 150 cm?"
+  ],
+  "referenceSolution": [
+    "robot.set_motors(100, 100)",
+    "robot.wait(6.3)",
+    "robot.set_motors(0, 0)"
+  ],
+  "bonusSolution": [
+    "robot.set_motors(100, 100)",
+    "robot.wait(6.3)",
+    "robot.set_motors(0, 0)"
+  ],
+  "noise": { "seed": 21 },
+  "build": {
+    "battery": 36,
+    "slots": [
+      {
+        "id": "motors",
+        "options": [
+          "steadyMotors",
+          "racingMotors"
+        ]
+      }
+    ],
+    "solutions": [
+      {
+        "build": {
+          "motors": "steadyMotors"
+        },
+        "program": [
+          "robot.set_motors(100, 100)",
+          "robot.wait(6.3)",
+          "robot.set_motors(0, 0)"
+        ]
+      },
+      {
+        "build": {
+          "motors": "racingMotors"
+        },
+        "program": [
+          "while robot.encoder_left() < 2700:",
+          "    difference = robot.encoder_left() - robot.encoder_right()",
+          "    robot.set_motors(80 - difference * 0.8, 80 + difference * 0.8)",
+          "robot.set_motors(0, 0)"
+        ]
+      }
+    ]
+  }
+}

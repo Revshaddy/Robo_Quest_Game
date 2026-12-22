@@ -1,0 +1,58 @@
+{
+  "id": "w7-m1",
+  "world": 7,
+  "type": "learn",
+  "title": "Motor Power",
+  "goal": "Power both motors to reach the charger. Then switch them off.",
+  "goalPictures": [
+    "robot",
+    "motor",
+    "charger"
+  ],
+  "skill": "Motor power",
+  "learned": "Distance depends on power and time. You controlled both motors directly.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "charger", "x": 150, "y": 70 },
+    { "type": "wall", "x": 90, "y": 0, "w": 8, "h": 48 },
+    { "type": "wall", "x": 90, "y": 92, "w": 8, "h": 48 }
+  ],
+  "commands": [
+    "set_motors",
+    "wait"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 3,
+    "bonus": { "check": "timeUnder", "seconds": 4 },
+    "bonusText": "Get there in under 4 seconds."
+  },
+  "hints": [
+    "The starter program moves Nova. How far does it go in 2 seconds?",
+    "Power 100 is about 40 cm each second. Power 50 is half of that.",
+    "set_motors(60, 60) drives about 24 cm each second. The charger is 120 cm away. How long should Nova wait?"
+  ],
+  "referenceSolution": [
+    "robot.set_motors(60, 60)",
+    "robot.wait(5.1)",
+    "robot.set_motors(0, 0)"
+  ],
+  "bonusSolution": [
+    "robot.set_motors(100, 100)",
+    "robot.wait(3.1)",
+    "robot.set_motors(0, 0)"
+  ],
+  "starter": [
+    "# set_motors(left, right) takes power from -100 to 100.",
+    "robot.set_motors(60, 60)",
+    "robot.wait(2)",
+    "robot.set_motors(0, 0)"
+  ]
+}

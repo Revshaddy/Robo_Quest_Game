@@ -1,0 +1,29 @@
+{
+  "id": "w1-m4", "world": 1, "type": "fix",
+  "title": "Oops! Wrong Way",
+  "goal": "Fix the program so Jojo gets to the charger.",
+  "goalPictures": ["wrench", "arrow", "charger"],
+  "skill": "Debugging: find and fix one wrong step",
+  "learned": "Every coder makes mistakes. Watch, find the wrong step, and fix it.",
+  "grid": { "width": 5, "height": 5 },
+  "start": { "x": 0, "y": 4, "facing": "north" },
+  "objects": [
+    { "type": "charger", "x": 2, "y": 0 },
+    { "type": "gear", "x": 3, "y": 2 },
+    { "type": "wall", "look": "crate", "x": 0, "y": 1 },
+    { "type": "wall", "look": "blocks", "x": 2, "y": 3 },
+    { "type": "wall", "look": "crate", "x": 1, "y": 1 },
+    { "type": "wall", "look": "blocks", "x": 4, "y": 1 }
+  ],
+  "commands": ["forward", "turn_left", "turn_right", "back"],
+  "success": [{ "check": "robotAt", "x": 2, "y": 0 }],
+  "stars": { "maxBlocks": 8, "bonus": { "check": "collectedAll", "type": "gear" }, "bonusText": "Get the gold gear too." },
+  "hints": [
+    "Press Run and watch. Where does Jojo go the wrong way?",
+    "Jojo turns two times. Look at each turn block. Which one is wrong?",
+    "The first turn is right. After the next two forward blocks, which way is the charger?"
+  ],
+  "starter": ["forward", "forward", "turn_right", "forward", "forward", "turn_right", "forward", "forward"],
+  "referenceSolution": ["forward", "forward", "turn_right", "forward", "forward", "turn_left", "forward", "forward"],
+  "bonusSolution": ["forward", "forward", "turn_right", "forward", "forward", "forward", "back", "turn_left", "forward", "forward"]
+}

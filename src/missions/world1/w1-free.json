@@ -1,0 +1,26 @@
+{
+  "id": "w1-free",
+  "world": 1,
+  "title": "Free Play",
+  "goal": "Make your own robot world!",
+  "goalPictures": [ "robot", "arrow", "gear" ],
+  "grid": { "width": 6, "height": 5 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "toy", "look": "ball", "x": 3, "y": 1 },
+    { "type": "wall", "look": "blocks", "x": 2, "y": 2 },
+    { "type": "toy", "look": "duck", "x": 4, "y": 3 },
+    { "type": "toy", "look": "car", "x": 0, "y": 4 },
+    { "type": "charger", "x": 5, "y": 4 }
+  ],
+  "commands": [ "forward", "back", "turn_left", "turn_right" ],
+  "things": [
+    { "type": "wall", "look": "blocks" },
+    { "type": "wall", "look": "crate" },
+    { "type": "toy", "look": "ball" },
+    { "type": "toy", "look": "car" },
+    { "type": "toy", "look": "duck" },
+    { "type": "gear" },
+    { "type": "charger" }
+  ]
+}

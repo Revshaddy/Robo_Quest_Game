@@ -1,0 +1,37 @@
+{
+  "id": "w4-free",
+  "world": 4,
+  "title": "Free Play",
+  "goal": "Make your own robot world!",
+  "goalPictures": [ "robot", "loop", "gear" ],
+  "grid": { "width": 6, "height": 5 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "bin", "look": "bin", "color": "red", "x": 2, "y": 0 },
+    { "type": "wall", "look": "cone", "x": 5, "y": 0 },
+    { "type": "item", "look": "can", "color": "red", "x": 2, "y": 1 },
+    { "type": "item", "look": "bottle", "color": "blue", "x": 4, "y": 1 },
+    { "type": "wall", "look": "building", "x": 0, "y": 2 },
+    { "type": "pad", "color": "red", "x": 3, "y": 2 },
+    { "type": "wall", "look": "cone", "x": 2, "y": 3 },
+    { "type": "pad", "color": "blue", "x": 4, "y": 3 },
+    { "type": "pad", "color": "green", "x": 0, "y": 4 },
+    { "type": "bin", "look": "bin", "color": "blue", "x": 2, "y": 4 },
+    { "type": "charger", "x": 5, "y": 4 }
+  ],
+  "commands": [ "repeat", "until", "if", "if_else", "color", "touching", "distance", "forward", "back", "turn_left", "turn_right", "pick_up", "drop" ],
+  "carries": 3,
+  "things": [
+    { "type": "wall", "look": "cone" },
+    { "type": "wall", "look": "building" },
+    { "type": "item", "look": "can", "color": "red" },
+    { "type": "item", "look": "bottle", "color": "blue" },
+    { "type": "bin", "look": "bin", "color": "red" },
+    { "type": "bin", "look": "bin", "color": "blue" },
+    { "type": "pad", "color": "red" },
+    { "type": "pad", "color": "blue" },
+    { "type": "pad", "color": "green" },
+    { "type": "gear" },
+    { "type": "charger" }
+  ]
+}

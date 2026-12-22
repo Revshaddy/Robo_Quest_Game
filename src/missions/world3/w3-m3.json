@@ -1,0 +1,85 @@
+{
+  "id": "w3-m3",
+  "world": 3,
+  "type": "mix",
+  "title": "The Bendy Tunnel",
+  "goal": "Swim through the tunnel to the charger.",
+  "goalPictures": [ "robot", "turn", "charger" ],
+  "skill": "If: do something only when it is true",
+  "learned": "\"If\" lets a robot choose. It turned only when it needed to.",
+  "grid": { "width": 6, "height": 6 },
+  "start": { "x": 0, "y": 0, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "coral", "x": 5, "y": 0 },
+    { "type": "wall", "look": "rock", "x": 0, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 1, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 2, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 3, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 5, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 1, "y": 2 },
+    { "type": "wall", "look": "coral", "x": 3, "y": 2 },
+    { "type": "charger", "x": 4, "y": 2 },
+    { "type": "wall", "look": "coral", "x": 5, "y": 2 },
+    { "type": "wall", "look": "coral", "x": 0, "y": 3 },
+    { "type": "wall", "look": "coral", "x": 1, "y": 3 },
+    { "type": "wall", "look": "rock", "x": 3, "y": 3 },
+    { "type": "gear", "x": 4, "y": 3 },
+    { "type": "wall", "look": "coral", "x": 5, "y": 3 },
+    { "type": "wall", "look": "rock", "x": 2, "y": 4 },
+    { "type": "wall", "look": "coral", "x": 3, "y": 4 },
+    { "type": "wall", "look": "rock", "x": 5, "y": 4 },
+    { "type": "wall", "look": "rock", "x": 0, "y": 5 },
+    { "type": "wall", "look": "coral", "x": 4, "y": 5 },
+    { "type": "wall", "look": "coral", "x": 5, "y": 5 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "wall", "look": "coral", "x": 3, "y": 0 },
+      { "type": "wall", "look": "rock", "x": 0, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 1, "y": 1 },
+      { "type": "wall", "look": "rock", "x": 3, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 1, "y": 2 },
+      { "type": "wall", "look": "coral", "x": 3, "y": 2 },
+      { "type": "wall", "look": "rock", "x": 5, "y": 2 },
+      { "type": "wall", "look": "coral", "x": 0, "y": 3 },
+      { "type": "wall", "look": "rock", "x": 1, "y": 3 },
+      { "type": "wall", "look": "coral", "x": 3, "y": 3 },
+      { "type": "wall", "look": "coral", "x": 1, "y": 4 },
+      { "type": "charger", "x": 2, "y": 4 },
+      { "type": "wall", "look": "rock", "x": 3, "y": 4 },
+      { "type": "wall", "look": "rock", "x": 0, "y": 5 },
+      { "type": "gear", "x": 2, "y": 5 },
+      { "type": "wall", "look": "coral", "x": 3, "y": 5 }
+    ]
+  ],
+  "commands": [ "repeat", "if", "touching", "forward", "back", "turn_left", "turn_right" ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear past the charger, in every round."
+  },
+  "hints": [ "When should Bubbles turn, and when should it just swim?", "In a loop, first ask \"touching?\". Turn only if the answer is yes.", "Repeat 6 times: if touching something, turn right. What must Bubbles do after the \"if\", every time?" ],
+  "referenceSolution": [
+    {
+      "repeat": 6,
+      "do": [
+        { "if": { "touching": true }, "do": [ "turn_right" ] },
+        "forward"
+      ]
+    }
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 6,
+      "do": [
+        { "if": { "touching": true }, "do": [ "turn_right" ] },
+        "forward"
+      ]
+    },
+    "forward",
+    "back"
+  ]
+}

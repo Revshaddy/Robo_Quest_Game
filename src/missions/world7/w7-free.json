@@ -1,0 +1,42 @@
+{
+  "id": "w7-free",
+  "world": 7,
+  "title": "Free Play",
+  "goal": "Test your own ideas on the station!",
+  "goalPictures": [
+    "robot",
+    "crystal",
+    "motor"
+  ],
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "sample", "x": 110, "y": 30, "look": "crystal" },
+    { "type": "sample", "x": 170, "y": 110, "look": "crystal" },
+    { "type": "charger", "x": 170, "y": 30 }
+  ],
+  "lines": [],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "wait",
+    "pick_up",
+    "drop",
+    "distance",
+    "touching",
+    "color",
+    "light",
+    "heading",
+    "set_motors",
+    "encoder_left",
+    "encoder_right",
+    "log"
+  ],
+  "timeLimit": 120,
+  "carries": 3,
+  "noise": { "seed": 7, "left": 1.05, "sensor": 1.5 }
+}

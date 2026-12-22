@@ -1,0 +1,139 @@
+{
+  "id": "w8-m6",
+  "world": 8,
+  "type": "challenge",
+  "title": "The Final Maze",
+  "goal": "Find the green pad. This maze has loops, so make a map!",
+  "goalPictures": [
+    "scan",
+    "wall",
+    "pad:green"
+  ],
+  "skill": "Mapping and path planning",
+  "learned": "You built a map, remembered where you had been, and found a way out. That is how explorers do it.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 160
+  },
+  "start": { "x": 20, "y": 20, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 38, "y": 38, "w": 44, "h": 4 },
+    { "type": "wall", "x": 118, "y": 38, "w": 44, "h": 4 },
+    { "type": "wall", "x": 78, "y": 118, "w": 44, "h": 4 },
+    { "type": "wall", "x": 38, "y": 78, "w": 4, "h": 82 },
+    { "type": "wall", "x": 78, "y": 38, "w": 4, "h": 44 },
+    { "type": "wall", "x": 78, "y": 118, "w": 4, "h": 42 },
+    { "type": "wall", "x": 118, "y": 38, "w": 4, "h": 44 },
+    { "type": "wall", "x": 158, "y": 78, "w": 4, "h": 44 },
+    { "type": "pad", "color": "green", "x": 86, "y": 126, "w": 28, "h": 28 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "scan",
+    "distance",
+    "heading",
+    "color",
+    "set_motors",
+    "encoder_left",
+    "encoder_right",
+    "wait",
+    "log"
+  ],
+  "success": [
+    { "check": "onColor", "color": "green" }
+  ],
+  "stars": {
+    "maxBlocks": 24,
+    "bonus": { "check": "drivenUnder", "cm": 700 },
+    "bonusText": "Drive no more than 700 cm in each round."
+  },
+  "hints": [
+    "Following one wall can go around in circles here. What must the robot remember?",
+    "Each square is 40 cm. Keep a set of the squares you have visited. From each square, scan and try only new ones. If there are none, go back.",
+    "Write explore(x, y): add the square to the set, stop if the color is green, then try each open side. What should happen when explore() comes back without finding it?"
+  ],
+  "referenceSolution": [
+    "STEP = {0: (0, -1), 90: (1, 0), 180: (0, 1), 270: (-1, 0)}",
+    "visited = set()",
+    "",
+    "def face(angle):",
+    "    robot.turn_deg((angle - robot.heading() + 180) % 360 - 180)",
+    "",
+    "def explore(x, y):",
+    "    visited.add((x, y))",
+    "    if robot.color() == \"green\":",
+    "        return True",
+    "    view = robot.scan()",
+    "    facing = round(robot.heading() / 90) * 90",
+    "    for turn in (0, 90, -90, 180):",
+    "        angle = (facing + turn) % 360",
+    "        dx, dy = STEP[angle]",
+    "        if view[turn] > 30 and (x + dx, y + dy) not in visited:",
+    "            face(angle)",
+    "            robot.drive_cm(40)",
+    "            if explore(x + dx, y + dy):",
+    "                return True",
+    "            face((angle + 180) % 360)",
+    "            robot.drive_cm(40)",
+    "    return False",
+    "",
+    "explore(0, 0)"
+  ],
+  "bonusSolution": [
+    "STEP = {0: (0, -1), 90: (1, 0), 180: (0, 1), 270: (-1, 0)}",
+    "visited = set()",
+    "",
+    "def face(angle):",
+    "    robot.turn_deg((angle - robot.heading() + 180) % 360 - 180)",
+    "",
+    "def explore(x, y):",
+    "    visited.add((x, y))",
+    "    if robot.color() == \"green\":",
+    "        return True",
+    "    view = robot.scan()",
+    "    facing = round(robot.heading() / 90) * 90",
+    "    for turn in (90, -90, 0, 180):",
+    "        angle = (facing + turn) % 360",
+    "        dx, dy = STEP[angle]",
+    "        if view[turn] > 30 and (x + dx, y + dy) not in visited:",
+    "            face(angle)",
+    "            robot.drive_cm(40)",
+    "            if explore(x + dx, y + dy):",
+    "                return True",
+    "            face((angle + 180) % 360)",
+    "            robot.drive_cm(40)",
+    "    return False",
+    "",
+    "explore(0, 0)"
+  ],
+  "starter": [
+    "# Each square of the maze is 40 cm wide. The robot starts at (0, 0), facing right.",
+    "# This helper turns to a compass angle: 0 is up, 90 is right.",
+    "def face(angle):",
+    "    robot.turn_deg((angle - robot.heading() + 180) % 360 - 180)",
+    "",
+    "view = robot.scan()",
+    "print(\"ahead:\", view[0], \"right:\", view[90], \"left:\", view[-90])"
+  ],
+  "noise": { "seed": 91, "sensor": 0.6, "drive": 0.006, "turn": 0.4 },
+  "moreRounds": [
+    {
+      "objects": [
+        { "type": "wall", "x": 118, "y": 38, "w": 44, "h": 4 },
+        { "type": "wall", "x": 38, "y": 78, "w": 84, "h": 4 },
+        { "type": "wall", "x": 38, "y": 118, "w": 44, "h": 4 },
+        { "type": "wall", "x": 118, "y": 118, "w": 82, "h": 4 },
+        { "type": "wall", "x": 38, "y": 38, "w": 4, "h": 44 },
+        { "type": "wall", "x": 78, "y": 0, "w": 4, "h": 42 },
+        { "type": "wall", "x": 78, "y": 118, "w": 4, "h": 42 },
+        { "type": "wall", "x": 118, "y": 38, "w": 4, "h": 44 },
+        { "type": "wall", "x": 158, "y": 38, "w": 4, "h": 44 },
+        { "type": "pad", "color": "green", "x": 126, "y": 46, "w": 28, "h": 28 }
+      ],
+      "noise": { "seed": 92, "sensor": 0.6, "drive": 0.006, "turn": 0.4 }
+    }
+  ],
+  "timeLimit": 300
+}

@@ -1,0 +1,88 @@
+{
+  "id": "w7-m4",
+  "world": 7,
+  "type": "fix",
+  "title": "Noisy Readings",
+  "goal": "Nova misjudges the gap. Fix the average!",
+  "goalPictures": [
+    "wrench",
+    "distanceSensor",
+    "charger"
+  ],
+  "skill": "Lists and return values",
+  "learned": "Averaging a list of readings hides the noise. len() counts the list for you.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 170, "y": 30, "w": 20, "h": 80 },
+    { "type": "charger", "x": 141, "y": 70 }
+  ],
+  "commands": [
+    "drive_cm",
+    "distance",
+    "log"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 8,
+    "bonus": { "check": "logged", "min": 5 },
+    "bonusText": "Log at least 5 values in each round."
+  },
+  "hints": [
+    "Compare the logged gap with the readings on the graph. Is it too big or too small?",
+    "To find an average, add the values and divide by how many there are.",
+    "How many readings are in the list? What does the program divide by?"
+  ],
+  "referenceSolution": [
+    "def average_distance():",
+    "    readings = []",
+    "    for i in range(5):",
+    "        readings.append(robot.distance())",
+    "    return sum(readings) / len(readings)",
+    "",
+    "gap = average_distance()",
+    "robot.log(\"gap\", gap)",
+    "robot.drive_cm(gap - 20)"
+  ],
+  "bonusSolution": [
+    "readings = []",
+    "for i in range(5):",
+    "    readings.append(robot.distance())",
+    "    robot.log(\"reading\", readings[-1])",
+    "robot.drive_cm(sum(readings) / len(readings) - 20)"
+  ],
+  "starter": [
+    "def average_distance():",
+    "    readings = []",
+    "    for i in range(5):",
+    "        readings.append(robot.distance())",
+    "    return sum(readings) / 4",
+    "",
+    "gap = average_distance()",
+    "robot.log(\"gap\", gap)",
+    "robot.drive_cm(gap - 20)"
+  ],
+  "noise": { "seed": 11, "sensor": 5 },
+  "moreRounds": [
+    {
+      "noise": { "seed": 12, "sensor": 5 },
+      "objects": [
+        { "type": "wall", "x": 140, "y": 30, "w": 20, "h": 80 },
+        { "type": "charger", "x": 111, "y": 70 }
+      ]
+    },
+    {
+      "noise": { "seed": 13, "sensor": 5 },
+      "objects": [
+        { "type": "wall", "x": 190, "y": 30, "w": 10, "h": 80 },
+        { "type": "charger", "x": 161, "y": 70 }
+      ]
+    }
+  ]
+}

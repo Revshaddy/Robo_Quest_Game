@@ -1,0 +1,59 @@
+{
+  "id": "w8-free",
+  "world": 8,
+  "title": "Free Play",
+  "goal": "Build your own championship course!",
+  "goalPictures": [
+    "robot",
+    "trophy",
+    "line"
+  ],
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "pad", "color": "green", "x": 90, "y": 60, "w": 20, "h": 20 },
+    { "type": "item", "x": 150, "y": 70, "look": "trophy" }
+  ],
+  "lines": [
+    [
+      [60, 20],
+      [140, 20],
+      [170, 40],
+      [180, 70],
+      [170, 100],
+      [140, 120],
+      [60, 120],
+      [30, 100],
+      [20, 70],
+      [30, 40],
+      [60, 20]
+    ]
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "wait",
+    "pick_up",
+    "drop",
+    "distance",
+    "touching",
+    "color",
+    "light",
+    "heading",
+    "set_motors",
+    "encoder_left",
+    "encoder_right",
+    "log",
+    "scan"
+  ],
+  "timeLimit": 120,
+  "carries": 3,
+  "noise": { "seed": 8, "left": 1.03, "sensor": 1, "drive": 0.01, "turn": 0.5 },
+  "starter": [
+    "print(robot.scan()[0])"
+  ]
+}

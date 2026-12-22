@@ -1,0 +1,92 @@
+{
+  "id": "w4-m4",
+  "world": 4,
+  "type": "fix",
+  "title": "Follow the Colors",
+  "goal": "Fix it: red means left, blue means right.",
+  "goalPictures": [ "wrench", "pad:red", "pad:blue", "charger" ],
+  "skill": "Debugging: test the condition",
+  "learned": "When a robot makes the wrong choice, check its question first.",
+  "grid": { "width": 5, "height": 5 },
+  "start": { "x": 0, "y": 2, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "building", "x": 0, "y": 0 },
+    { "type": "pad", "color": "blue", "x": 2, "y": 0 },
+    { "type": "pad", "color": "blue", "x": 4, "y": 0 },
+    { "type": "wall", "look": "cone", "x": 1, "y": 1 },
+    { "type": "wall", "look": "cone", "x": 3, "y": 1 },
+    { "type": "pad", "color": "red", "x": 2, "y": 2 },
+    { "type": "wall", "look": "cone", "x": 3, "y": 2 },
+    { "type": "charger", "x": 4, "y": 2 },
+    { "type": "wall", "look": "building", "x": 1, "y": 3 },
+    { "type": "wall", "look": "building", "x": 3, "y": 3 },
+    { "type": "gear", "x": 4, "y": 3 },
+    { "type": "wall", "look": "cone", "x": 0, "y": 4 },
+    { "type": "wall", "look": "building", "x": 2, "y": 4 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "wall", "look": "cone", "x": 0, "y": 0 },
+      { "type": "wall", "look": "building", "x": 2, "y": 0 },
+      { "type": "wall", "look": "building", "x": 1, "y": 1 },
+      { "type": "wall", "look": "building", "x": 3, "y": 1 },
+      { "type": "gear", "x": 4, "y": 1 },
+      { "type": "pad", "color": "blue", "x": 2, "y": 2 },
+      { "type": "wall", "look": "cone", "x": 3, "y": 2 },
+      { "type": "charger", "x": 4, "y": 2 },
+      { "type": "wall", "look": "cone", "x": 1, "y": 3 },
+      { "type": "wall", "look": "cone", "x": 3, "y": 3 },
+      { "type": "wall", "look": "building", "x": 0, "y": 4 },
+      { "type": "pad", "color": "red", "x": 2, "y": 4 },
+      { "type": "pad", "color": "red", "x": 4, "y": 4 }
+    ]
+  ],
+  "commands": [ "repeat", "if_else", "color", "forward", "back", "turn_left", "turn_right" ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 9,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear past the charger, in both rounds."
+  },
+  "hints": [ "Press Step. What color is under Rusty at the first turn? Which way does it go?", "The turns are fine. Read the question in the \"if\" out loud.", "Red means left. So which color should the \"if\" ask about?" ],
+  "starter": [
+    {
+      "repeat": 3,
+      "do": [
+        "forward",
+        "forward",
+        { "if": { "color": "blue" }, "do": [ "turn_left" ], "else": [ "turn_right" ] }
+      ]
+    },
+    "forward",
+    "forward"
+  ],
+  "referenceSolution": [
+    {
+      "repeat": 3,
+      "do": [
+        "forward",
+        "forward",
+        { "if": { "color": "red" }, "do": [ "turn_left" ], "else": [ "turn_right" ] }
+      ]
+    },
+    "forward",
+    "forward"
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 3,
+      "do": [
+        "forward",
+        "forward",
+        { "if": { "color": "red" }, "do": [ "turn_left" ], "else": [ "turn_right" ] }
+      ]
+    },
+    "forward",
+    "forward",
+    "forward",
+    "back"
+  ]
+}

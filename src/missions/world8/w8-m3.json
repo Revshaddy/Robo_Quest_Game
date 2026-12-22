@@ -1,0 +1,109 @@
+{
+  "id": "w8-m3",
+  "world": 8,
+  "type": "mix",
+  "title": "Pick, Carry, Drop",
+  "goal": "Take the trophy from the blue pad to the drop zone on green.",
+  "goalPictures": [
+    "trophy",
+    "pad:blue",
+    "pad:green"
+  ],
+  "skill": "State machines",
+  "learned": "Your robot always knew what job it was doing. That is a state machine.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 20, "y": 108, "heading": 90 },
+  "objects": [
+    { "type": "pad", "color": "blue", "x": 84, "y": 70, "w": 28, "h": 28 },
+    { "type": "item", "x": 97, "y": 84, "look": "trophy" },
+    { "type": "pad", "color": "green", "x": 168, "y": 24, "w": 28, "h": 28 },
+    { "type": "dropzone", "x": 160, "y": 16, "w": 40, "h": 44 }
+  ],
+  "commands": [
+    "set_motors",
+    "light",
+    "color",
+    "pick_up",
+    "drop",
+    "log",
+    "wait"
+  ],
+  "success": [
+    { "check": "delivered" }
+  ],
+  "stars": {
+    "maxBlocks": 11,
+    "bonus": { "check": "timeUnder", "seconds": 14 },
+    "bonusText": "Finish each round in under 14 seconds."
+  },
+  "hints": [
+    "Which jobs does Vector do, and what tells it that a job is finished?",
+    "Keep the job in a variable, such as state = \"find\". Change it when Vector sees blue or green.",
+    "While state is not \"done\": follow the line. If the state is \"find\" and the color is blue, pick up. What is the next state?"
+  ],
+  "referenceSolution": [
+    "state = \"find\"",
+    "while state != \"done\":",
+    "    error = robot.light() - 50",
+    "    robot.set_motors(40 + error * 0.5, 40 - error * 0.5)",
+    "    color = robot.color()",
+    "    if state == \"find\" and color == \"blue\":",
+    "        robot.pick_up()",
+    "        state = \"carry\"",
+    "    elif state == \"carry\" and color == \"green\":",
+    "        robot.drop()",
+    "        state = \"done\""
+  ],
+  "bonusSolution": [
+    "state = \"find\"",
+    "while state != \"done\":",
+    "    error = robot.light() - 50",
+    "    robot.set_motors(40 + error * 0.5, 40 - error * 0.5)",
+    "    color = robot.color()",
+    "    if state == \"find\" and color == \"blue\":",
+    "        robot.pick_up()",
+    "        state = \"carry\"",
+    "    elif state == \"carry\" and color == \"green\":",
+    "        robot.drop()",
+    "        state = \"done\""
+  ],
+  "lines": [
+    [
+      [10, 110],
+      [50, 110],
+      [80, 100],
+      [100, 75],
+      [120, 50],
+      [150, 38],
+      [182, 36]
+    ]
+  ],
+  "noise": { "seed": 61, "sensor": 2 },
+  "moreRounds": [
+    {
+      "start": { "x": 20, "y": 28, "heading": 90 },
+      "lines": [
+        [
+          [10, 30],
+          [50, 30],
+          [80, 45],
+          [95, 75],
+          [115, 98],
+          [150, 106],
+          [182, 106]
+        ]
+      ],
+      "objects": [
+        { "type": "pad", "color": "blue", "x": 74, "y": 44, "w": 28, "h": 28 },
+        { "type": "item", "x": 87, "y": 55, "look": "trophy" },
+        { "type": "pad", "color": "green", "x": 168, "y": 92, "w": 28, "h": 28 },
+        { "type": "dropzone", "x": 160, "y": 84, "w": 40, "h": 44 }
+      ],
+      "noise": { "seed": 62, "sensor": 2 }
+    }
+  ]
+}

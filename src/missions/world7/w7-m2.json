@@ -1,0 +1,66 @@
+{
+  "id": "w7-m2",
+  "world": 7,
+  "type": "practice",
+  "title": "Count the Turns",
+  "goal": "Stop on the charger, even when the motors are weak.",
+  "goalPictures": [
+    "encoder",
+    "motor",
+    "charger"
+  ],
+  "skill": "Wheel encoders",
+  "learned": "Encoders measure real movement, so weak motors no longer matter.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "charger", "x": 150, "y": 70 },
+    { "type": "wall", "x": 90, "y": 0, "w": 8, "h": 48 },
+    { "type": "wall", "x": 90, "y": 92, "w": 8, "h": 48 }
+  ],
+  "commands": [
+    "set_motors",
+    "wait",
+    "encoder_left",
+    "encoder_right",
+    "log"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 4,
+    "bonus": { "check": "logged", "min": 10 },
+    "bonusText": "Log at least 10 encoder values in each round."
+  },
+  "hints": [
+    "The battery level changes in each round. Is time a good way to measure distance?",
+    "An encoder counts degrees. One full turn is 360 degrees and moves Nova 20 cm. How many turns is 120 cm?",
+    "Start both motors. Then use \"while robot.encoder_left() < ...\" to wait. What number means 120 cm?"
+  ],
+  "referenceSolution": [
+    "robot.set_motors(60, 60)",
+    "while robot.encoder_left() < 2160:",
+    "    robot.wait(0.05)",
+    "robot.set_motors(0, 0)"
+  ],
+  "bonusSolution": [
+    "robot.set_motors(60, 60)",
+    "while robot.encoder_left() < 2160:",
+    "    robot.log(\"turns\", robot.encoder_left() / 360)",
+    "robot.set_motors(0, 0)"
+  ],
+  "noise": { "seed": 1, "left": 1, "right": 1 },
+  "moreRounds": [
+    {
+      "noise": { "seed": 2, "left": 0.75, "right": 0.75 }
+    },
+    {
+      "noise": { "seed": 3, "left": 1.2, "right": 1.2 }
+    }
+  ]
+}

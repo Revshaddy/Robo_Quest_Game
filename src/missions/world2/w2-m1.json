@@ -1,0 +1,37 @@
+{
+  "id": "w2-m1",
+  "world": 2,
+  "type": "learn",
+  "title": "Down the Long Row",
+  "goal": "Drive Clover down the row to the charger.",
+  "goalPictures": [ "robot", "loop", "charger" ],
+  "skill": "Loops: repeat a step",
+  "learned": "A loop tells a robot to do the same thing again and again.",
+  "grid": { "width": 6, "height": 4 },
+  "start": { "x": 0, "y": 2, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "hay", "x": 0, "y": 0 },
+    { "type": "wall", "look": "fence", "x": 5, "y": 0 },
+    { "type": "charger", "x": 5, "y": 2 },
+    { "type": "wall", "look": "hay", "x": 2, "y": 3 }
+  ],
+  "commands": [ "repeat", "forward" ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": { "maxBlocks": 2, "bonus": { "check": "noCollisions" }, "bonusText": "Drive with no bumps." },
+  "hints": [ "How many squares must Clover drive? Count them.", "One loop block can do all the driving. Tap the number to change it.", "Put one forward block inside the loop. What number should the loop have?" ],
+  "guided": true,
+  "referenceSolution": [
+    {
+      "repeat": 5,
+      "do": [ "forward" ]
+    }
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 5,
+      "do": [ "forward" ]
+    }
+  ]
+}

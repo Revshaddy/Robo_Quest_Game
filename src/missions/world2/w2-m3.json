@@ -1,0 +1,49 @@
+{
+  "id": "w2-m3",
+  "world": 2,
+  "type": "mix",
+  "title": "Carrot Pattern",
+  "goal": "Put every carrot in the wheelbarrow next to it.",
+  "goalPictures": [ "carrot", "barrow", "loop" ],
+  "skill": "Patterns: loops with many steps",
+  "learned": "You found a pattern! A loop can repeat many steps, not just one.",
+  "grid": { "width": 8, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "hay", "x": 0, "y": 0 },
+    { "type": "wall", "look": "fence", "x": 3, "y": 0 },
+    { "type": "wall", "look": "hay", "x": 6, "y": 0 },
+    { "type": "item", "look": "carrot", "x": 1, "y": 1 },
+    { "type": "bin", "look": "barrow", "x": 2, "y": 1 },
+    { "type": "item", "look": "carrot", "x": 3, "y": 1 },
+    { "type": "bin", "look": "barrow", "x": 4, "y": 1 },
+    { "type": "item", "look": "carrot", "x": 5, "y": 1 },
+    { "type": "bin", "look": "barrow", "x": 6, "y": 1 },
+    { "type": "gear", "x": 7, "y": 1 },
+    { "type": "wall", "look": "hay", "x": 2, "y": 2 },
+    { "type": "wall", "look": "fence", "x": 5, "y": 2 }
+  ],
+  "commands": [ "repeat", "forward", "back", "pick_up", "drop" ],
+  "success": [
+    { "check": "delivered" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too."
+  },
+  "hints": [ "Say what Clover does, out loud. Do you hear the same words again?", "Look at one carrot and one wheelbarrow. What steps do they need?", "In the loop, start with forward, pick up. What two steps finish the pattern?" ],
+  "referenceSolution": [
+    {
+      "repeat": 3,
+      "do": [ "forward", "pick_up", "forward", "drop" ]
+    }
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 3,
+      "do": [ "forward", "pick_up", "forward", "drop" ]
+    },
+    "forward"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "w7-m3",
+  "world": 7,
+  "type": "mix",
+  "title": "Drive Straight",
+  "goal": "One motor is stronger. Keep Nova straight in the tunnel.",
+  "goalPictures": [
+    "wall",
+    "motor",
+    "encoder",
+    "charger"
+  ],
+  "skill": "Calibration",
+  "learned": "You compared the two wheels and corrected the difference while driving.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 20, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "charger", "x": 170, "y": 70 },
+    { "type": "wall", "x": 40, "y": 20, "w": 120, "h": 28 },
+    { "type": "wall", "x": 40, "y": 92, "w": 120, "h": 28 }
+  ],
+  "commands": [
+    "set_motors",
+    "wait",
+    "encoder_left",
+    "encoder_right",
+    "log"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 6,
+    "bonus": { "check": "logged", "min": 10 },
+    "bonusText": "Log the difference between the wheels at least 10 times."
+  },
+  "hints": [
+    "Give both motors the same power. Which way does Nova drift?",
+    "If the left encoder is ahead, the left wheel has gone too far. Which motor needs less power?",
+    "Inside the loop, compare the encoders. If left is bigger, use set_motors(45, 60). What goes in the \"else\"?"
+  ],
+  "referenceSolution": [
+    "while robot.encoder_left() < 2700:",
+    "    if robot.encoder_left() > robot.encoder_right():",
+    "        robot.set_motors(45, 60)",
+    "    else:",
+    "        robot.set_motors(60, 45)",
+    "robot.set_motors(0, 0)"
+  ],
+  "bonusSolution": [
+    "while robot.encoder_left() < 2700:",
+    "    difference = robot.encoder_left() - robot.encoder_right()",
+    "    robot.log(\"difference\", difference)",
+    "    robot.set_motors(55 - difference, 55 + difference)",
+    "robot.set_motors(0, 0)"
+  ],
+  "noise": { "seed": 4, "left": 1.14 },
+  "moreRounds": [
+    {
+      "noise": { "seed": 5, "left": 0.88 }
+    }
+  ]
+}

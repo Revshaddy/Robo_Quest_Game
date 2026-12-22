@@ -1,0 +1,63 @@
+{
+  "id": "w4-m1",
+  "world": 4,
+  "type": "learn",
+  "title": "Green Means Stop",
+  "goal": "Drive until the floor is green.",
+  "goalPictures": [ "robot", "pad:green", "stop" ],
+  "skill": "Color sensor",
+  "learned": "A color sensor looks down and tells the robot what color it sees.",
+  "grid": { "width": 7, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "building", "x": 0, "y": 0 },
+    { "type": "wall", "look": "cone", "x": 3, "y": 0 },
+    { "type": "wall", "look": "building", "x": 6, "y": 0 },
+    { "type": "pad", "color": "red", "x": 1, "y": 1 },
+    { "type": "pad", "color": "green", "x": 3, "y": 1 },
+    { "type": "gear", "x": 4, "y": 1 },
+    { "type": "wall", "look": "cone", "x": 0, "y": 2 },
+    { "type": "wall", "look": "building", "x": 4, "y": 2 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "wall", "look": "cone", "x": 2, "y": 0 },
+      { "type": "wall", "look": "building", "x": 6, "y": 0 },
+      { "type": "pad", "color": "blue", "x": 2, "y": 1 },
+      { "type": "pad", "color": "red", "x": 4, "y": 1 },
+      { "type": "pad", "color": "green", "x": 5, "y": 1 },
+      { "type": "gear", "x": 6, "y": 1 },
+      { "type": "wall", "look": "building", "x": 0, "y": 2 },
+      { "type": "wall", "look": "building", "x": 3, "y": 2 },
+      { "type": "wall", "look": "cone", "x": 6, "y": 2 }
+    ],
+    [
+      { "type": "wall", "look": "cone", "x": 0, "y": 0 },
+      { "type": "wall", "look": "building", "x": 4, "y": 0 },
+      { "type": "pad", "color": "green", "x": 1, "y": 1 },
+      { "type": "gear", "x": 2, "y": 1 },
+      { "type": "pad", "color": "blue", "x": 4, "y": 1 },
+      { "type": "wall", "look": "building", "x": 2, "y": 2 },
+      { "type": "wall", "look": "cone", "x": 6, "y": 2 }
+    ]
+  ],
+  "commands": [ "until", "color", "forward", "back" ],
+  "success": [
+    { "check": "onColor", "color": "green" }
+  ],
+  "stars": {
+    "maxBlocks": 3,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too, in every round."
+  },
+  "hints": [ "Is the green floor in the same place every round?", "Which sensor can see the floor? Try it with \"repeat until\".", "Use \"repeat until color is green\". Check the color in the block. What goes inside?" ],
+  "guided": true,
+  "referenceSolution": [
+    { "until": { "color": "green" }, "do": [ "forward" ] }
+  ],
+  "bonusSolution": [
+    { "until": { "color": "green" }, "do": [ "forward" ] },
+    "forward",
+    "back"
+  ]
+}

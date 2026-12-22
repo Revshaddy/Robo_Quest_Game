@@ -1,0 +1,51 @@
+{
+  "id": "w2-m6",
+  "world": 2,
+  "type": "challenge",
+  "title": "Apple Harvest",
+  "goal": "Bring all 3 apples back to the wheelbarrow.",
+  "goalPictures": [ "apple", "apple", "apple", "arrow", "barrow" ],
+  "skill": "Planning: break a big job into parts",
+  "learned": "You broke a big job into small parts, and found the part that repeats.",
+  "grid": { "width": 5, "height": 5 },
+  "start": { "x": 2, "y": 2, "facing": "north" },
+  "objects": [
+    { "type": "wall", "look": "hay", "x": 0, "y": 0 },
+    { "type": "item", "look": "apple", "x": 2, "y": 0 },
+    { "type": "wall", "look": "hay", "x": 4, "y": 0 },
+    { "type": "wall", "look": "fence", "x": 1, "y": 1 },
+    { "type": "wall", "look": "fence", "x": 3, "y": 1 },
+    { "type": "gear", "x": 0, "y": 2 },
+    { "type": "bin", "look": "barrow", "x": 2, "y": 2 },
+    { "type": "item", "look": "apple", "x": 4, "y": 2 },
+    { "type": "wall", "look": "fence", "x": 1, "y": 3 },
+    { "type": "wall", "look": "fence", "x": 3, "y": 3 },
+    { "type": "wall", "look": "hay", "x": 0, "y": 4 },
+    { "type": "item", "look": "apple", "x": 2, "y": 4 },
+    { "type": "wall", "look": "hay", "x": 4, "y": 4 }
+  ],
+  "commands": [ "repeat", "forward", "back", "turn_left", "turn_right", "pick_up", "drop" ],
+  "success": [
+    { "check": "delivered" }
+  ],
+  "stars": {
+    "maxBlocks": 8,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too."
+  },
+  "hints": [ "Can you get just one apple first? Then think about the next one.", "After each apple, Clover is back in the middle. Which way should Clover turn?", "For one apple: forward, forward, pick up, back, back, drop. How can a loop do this three times?" ],
+  "referenceSolution": [
+    {
+      "repeat": 3,
+      "do": [ "forward", "forward", "pick_up", "back", "back", "drop", "turn_right" ]
+    }
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 3,
+      "do": [ "forward", "forward", "pick_up", "back", "back", "drop", "turn_right" ]
+    },
+    "forward",
+    "forward"
+  ]
+}

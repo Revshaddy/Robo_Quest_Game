@@ -1,0 +1,99 @@
+{
+  "id": "w8-m4",
+  "world": 8,
+  "type": "fix",
+  "title": "Stuck in a State",
+  "goal": "Vector stops thinking at the wall. Find the bug!",
+  "goalPictures": [
+    "wrench",
+    "wall",
+    "pad:green"
+  ],
+  "skill": "Debugging a state machine",
+  "learned": "You traced the states and found the one that nobody handled.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 40, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 170, "y": 10, "w": 20, "h": 60 },
+    { "type": "pad", "color": "green", "x": 125, "y": 100, "w": 30, "h": 24 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "distance",
+    "color",
+    "log"
+  ],
+  "success": [
+    { "check": "onColor", "color": "green" }
+  ],
+  "stars": {
+    "maxBlocks": 13,
+    "bonus": { "check": "timeUnder", "seconds": 12 },
+    "bonusText": "Finish each round in under 12 seconds."
+  },
+  "hints": [
+    "Vector stops at the wall. What is the state at that moment?",
+    "Add print(state) inside the loop, or follow the code by hand. Which part should run next?",
+    "Compare the name the program sets with the name it checks for. Are they exactly the same?"
+  ],
+  "referenceSolution": [
+    "state = \"go\"",
+    "while state != \"done\":",
+    "    if state == \"go\":",
+    "        robot.drive_cm(5)",
+    "        if robot.distance() < 20:",
+    "            state = \"turn\"",
+    "    elif state == \"turn\":",
+    "        robot.turn_deg(90)",
+    "        state = \"home\"",
+    "    elif state == \"home\":",
+    "        robot.drive_cm(5)",
+    "        if robot.color() == \"green\":",
+    "            state = \"done\""
+  ],
+  "bonusSolution": [
+    "state = \"go\"",
+    "while state != \"done\":",
+    "    if state == \"go\":",
+    "        robot.drive_cm(5)",
+    "        if robot.distance() < 20:",
+    "            state = \"turn\"",
+    "    elif state == \"turn\":",
+    "        robot.turn_deg(90)",
+    "        state = \"home\"",
+    "    elif state == \"home\":",
+    "        robot.drive_cm(5)",
+    "        if robot.color() == \"green\":",
+    "            state = \"done\""
+  ],
+  "starter": [
+    "state = \"go\"",
+    "while state != \"done\":",
+    "    if state == \"go\":",
+    "        robot.drive_cm(5)",
+    "        if robot.distance() < 20:",
+    "            state = \"turn\"",
+    "    elif state == \"turning\":",
+    "        robot.turn_deg(90)",
+    "        state = \"home\"",
+    "    elif state == \"home\":",
+    "        robot.drive_cm(5)",
+    "        if robot.color() == \"green\":",
+    "            state = \"done\""
+  ],
+  "noise": { "seed": 71, "sensor": 0.5, "drive": 0.01, "turn": 0.5 },
+  "moreRounds": [
+    {
+      "objects": [
+        { "type": "wall", "x": 130, "y": 10, "w": 20, "h": 60 },
+        { "type": "pad", "color": "green", "x": 85, "y": 100, "w": 30, "h": 24 }
+      ],
+      "noise": { "seed": 72, "sensor": 0.5, "drive": 0.01, "turn": 0.5 }
+    }
+  ]
+}

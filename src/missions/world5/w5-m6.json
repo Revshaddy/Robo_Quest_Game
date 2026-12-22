@@ -1,0 +1,95 @@
+{
+  "id": "w5-m6",
+  "world": 5,
+  "type": "challenge",
+  "title": "Follow the Line",
+  "goal": "Follow the dark line to the green pad.",
+  "goalPictures": [
+    "line",
+    "lightSensor",
+    "pad:green"
+  ],
+  "skill": "Line following with the light sensor",
+  "learned": "Cog followed a line it had never seen, one small correction at a time.",
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 20, "y": 108, "heading": 90 },
+  "objects": [
+    { "type": "pad", "color": "green", "x": 170, "y": 24, "w": 24, "h": 24 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "light",
+    "color"
+  ],
+  "success": [
+    { "check": "onColor", "color": "green" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "timeUnder", "seconds": 16 },
+    "bonusText": "Finish each round in under 16 seconds."
+  },
+  "hints": [
+    "The light sensor reads about 10 on the line and 90 on the floor. What does Cog see now?",
+    "Follow the edge of the line. When it is dark, turn one way. When it is bright, turn the other way.",
+    "Repeat while the color is not green: if light is less than 50, turn a little left, else turn a little right. What comes after the turn?"
+  ],
+  "referenceSolution": [
+    "while not robot.color() == 'green':",
+    "    if robot.light() < 50:",
+    "        robot.turn_deg(-10)",
+    "    else:",
+    "        robot.turn_deg(10)",
+    "    robot.drive_cm(3)"
+  ],
+  "bonusSolution": [
+    "while not robot.color() == 'green':",
+    "    if robot.light() < 50:",
+    "        robot.turn_deg(-10)",
+    "    else:",
+    "        robot.turn_deg(10)",
+    "    robot.drive_cm(4)"
+  ],
+  "lines": [
+    [
+      [10, 110],
+      [60, 110],
+      [95, 80],
+      [115, 45],
+      [150, 36],
+      [182, 36]
+    ]
+  ],
+  "moreRounds": [
+    {
+      "start": { "x": 20, "y": 28, "heading": 90 },
+      "lines": [
+        [
+          [10, 30],
+          [70, 30],
+          [105, 62],
+          [120, 95],
+          [182, 104]
+        ]
+      ],
+      "objects": [
+        { "type": "pad", "color": "green", "x": 170, "y": 92, "w": 24, "h": 24 }
+      ]
+    }
+  ],
+  "tools": [
+    "while",
+    "if",
+    "logic",
+    "repeat",
+    "variables",
+    "functions",
+    "math"
+  ],
+  "timeLimit": 90
+}

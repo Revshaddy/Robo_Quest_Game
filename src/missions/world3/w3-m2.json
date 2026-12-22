@@ -1,0 +1,57 @@
+{
+  "id": "w3-m2",
+  "world": 3,
+  "type": "practice",
+  "title": "Do Not Wake the Coral",
+  "goal": "Stop on the charger, 2 squares before the coral.",
+  "goalPictures": [ "robot", "charger", "coral" ],
+  "skill": "Distance sensor and \"less than\"",
+  "learned": "A distance sensor sees how far away things are. The robot can stop before it gets there.",
+  "grid": { "width": 7, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "rock", "x": 0, "y": 0 },
+    { "type": "wall", "look": "coral", "x": 3, "y": 0 },
+    { "type": "charger", "x": 2, "y": 1 },
+    { "type": "gear", "x": 4, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 5, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 2, "y": 2 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "wall", "look": "rock", "x": 2, "y": 0 },
+      { "type": "wall", "look": "coral", "x": 6, "y": 0 },
+      { "type": "charger", "x": 3, "y": 1 },
+      { "type": "gear", "x": 5, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 6, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 0, "y": 2 },
+      { "type": "wall", "look": "rock", "x": 4, "y": 2 }
+    ],
+    [
+      { "type": "wall", "look": "rock", "x": 4, "y": 0 },
+      { "type": "charger", "x": 1, "y": 1 },
+      { "type": "gear", "x": 3, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 4, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 2, "y": 2 },
+      { "type": "wall", "look": "rock", "x": 6, "y": 2 }
+    ]
+  ],
+  "commands": [ "until", "distance", "touching", "forward", "back" ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 3,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too, in every round."
+  },
+  "hints": [ "How many clear squares are between the charger and the coral?", "The number is the same in every round. Which sensor can count clear squares?", "Use \"repeat until distance <\" and a number (< means less than). On the charger the distance is 2. Which number is just above that?" ],
+  "referenceSolution": [
+    { "until": { "distance": "<", "than": 3 }, "do": [ "forward" ] }
+  ],
+  "bonusSolution": [
+    { "until": { "touching": true }, "do": [ "forward" ] },
+    "back",
+    "back"
+  ]
+}

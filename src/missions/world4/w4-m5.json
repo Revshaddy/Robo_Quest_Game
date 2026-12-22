@@ -1,0 +1,190 @@
+{
+  "id": "w4-m5",
+  "world": 4,
+  "type": "build",
+  "title": "Build a City Truck",
+  "goal": "Pick wheels and an arm. Bring both cans to the bin.",
+  "goalPictures": [ "bigWheels", "basket", "can:red", "bin" ],
+  "skill": "Design: two choices that work together",
+  "learned": "Every part changes the others. The best robot is the one that fits its job and its battery.",
+  "grid": { "width": 7, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "building", "x": 6, "y": 0 },
+    { "type": "bin", "look": "bin", "x": 0, "y": 1 },
+    { "type": "bumps", "look": "speedBump", "x": 2, "y": 1 },
+    { "type": "item", "look": "can", "color": "red", "x": 4, "y": 1 },
+    { "type": "item", "look": "can", "color": "red", "x": 5, "y": 1 },
+    { "type": "wall", "look": "cone", "x": 0, "y": 2 },
+    { "type": "wall", "look": "building", "x": 2, "y": 2 },
+    { "type": "wall", "look": "cone", "x": 4, "y": 2 },
+    { "type": "wall", "look": "building", "x": 6, "y": 2 }
+  ],
+  "commands": [ "repeat", "forward", "back", "turn_left", "turn_right", "pick_up", "drop" ],
+  "success": [
+    { "check": "delivered" }
+  ],
+  "stars": {
+    "maxBlocks": 9,
+    "bonus": { "check": "batteryLeft", "min": 2 },
+    "bonusText": "Finish with 2 or more battery left."
+  },
+  "hints": [ "What is on the road? Is there another way around?", "Big wheels and the basket both use more battery. Count squares for the trip you plan.", "Big wheels and basket: go straight, get both cans, and back up. Small wheels: turn left and drive around the bump first." ],
+  "bonusBuild": { "wheels": "smallWheels", "arm": "basket" },
+  "build": {
+    "battery": 30,
+    "slots": [
+      {
+        "id": "wheels",
+        "options": [ "smallWheels", "bigWheels" ]
+      },
+      {
+        "id": "arm",
+        "options": [ "basket", "gripper" ]
+      }
+    ],
+    "solutions": [
+      {
+        "build": { "wheels": "smallWheels", "arm": "basket" },
+        "program": [
+          "turn_left",
+          "forward",
+          "turn_right",
+          {
+            "repeat": 4,
+            "do": [ "forward" ]
+          },
+          "turn_right",
+          "forward",
+          "pick_up",
+          "turn_left",
+          "forward",
+          "pick_up",
+          "turn_left",
+          "forward",
+          "turn_left",
+          {
+            "repeat": 5,
+            "do": [ "forward" ]
+          },
+          "turn_left",
+          "forward",
+          "drop",
+          "drop"
+        ]
+      },
+      {
+        "build": { "wheels": "bigWheels", "arm": "basket" },
+        "program": [
+          {
+            "repeat": 4,
+            "do": [ "forward" ]
+          },
+          "pick_up",
+          "forward",
+          "pick_up",
+          {
+            "repeat": 5,
+            "do": [ "back" ]
+          },
+          "drop",
+          "drop"
+        ]
+      },
+      {
+        "build": { "wheels": "smallWheels", "arm": "gripper" },
+        "program": [
+          "turn_left",
+          "forward",
+          "turn_right",
+          {
+            "repeat": 4,
+            "do": [ "forward" ]
+          },
+          "turn_right",
+          "forward",
+          "pick_up",
+          "back",
+          "turn_right",
+          {
+            "repeat": 4,
+            "do": [ "forward" ]
+          },
+          "turn_left",
+          "forward",
+          "drop",
+          "back",
+          "turn_left",
+          {
+            "repeat": 5,
+            "do": [ "forward" ]
+          },
+          "turn_right",
+          "forward",
+          "pick_up",
+          "back",
+          "turn_right",
+          {
+            "repeat": 5,
+            "do": [ "forward" ]
+          },
+          "turn_left",
+          "forward",
+          "drop"
+        ]
+      }
+    ]
+  },
+  "referenceSolution": [
+    "turn_left",
+    "forward",
+    "turn_right",
+    {
+      "repeat": 4,
+      "do": [ "forward" ]
+    },
+    "turn_right",
+    "forward",
+    "pick_up",
+    "turn_left",
+    "forward",
+    "pick_up",
+    "turn_left",
+    "forward",
+    "turn_left",
+    {
+      "repeat": 5,
+      "do": [ "forward" ]
+    },
+    "turn_left",
+    "forward",
+    "drop",
+    "drop"
+  ],
+  "bonusSolution": [
+    "turn_left",
+    "forward",
+    "turn_right",
+    {
+      "repeat": 4,
+      "do": [ "forward" ]
+    },
+    "turn_right",
+    "forward",
+    "pick_up",
+    "turn_left",
+    "forward",
+    "pick_up",
+    "turn_left",
+    "forward",
+    "turn_left",
+    {
+      "repeat": 5,
+      "do": [ "forward" ]
+    },
+    "turn_left",
+    "forward",
+    "drop",
+    "drop"
+  ]
+}

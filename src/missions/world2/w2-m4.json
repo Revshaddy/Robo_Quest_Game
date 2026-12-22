@@ -1,0 +1,53 @@
+{
+  "id": "w2-m4",
+  "world": 2,
+  "type": "fix",
+  "title": "The Dizzy Tractor",
+  "goal": "Fix the loop so Clover drives down the steps.",
+  "goalPictures": [ "wrench", "loop", "charger" ],
+  "skill": "Debugging: find the wrong step in a loop",
+  "learned": "One wrong step inside a loop goes wrong every time. Fix it once, and it is fixed every time!",
+  "grid": { "width": 5, "height": 5 },
+  "start": { "x": 0, "y": 0, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "hay", "x": 2, "y": 0 },
+    { "type": "wall", "look": "hay", "x": 3, "y": 0 },
+    { "type": "wall", "look": "hay", "x": 0, "y": 1 },
+    { "type": "wall", "look": "hay", "x": 3, "y": 1 },
+    { "type": "wall", "look": "fence", "x": 1, "y": 2 },
+    { "type": "wall", "look": "hay", "x": 4, "y": 2 },
+    { "type": "wall", "look": "hay", "x": 2, "y": 3 },
+    { "type": "charger", "x": 3, "y": 3 },
+    { "type": "gear", "x": 4, "y": 3 }
+  ],
+  "commands": [ "repeat", "forward", "back", "turn_left", "turn_right" ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too."
+  },
+  "hints": [ "Press Step and watch. When does Clover first go the wrong way?", "The path goes right, then down, then right again. Look at the two turns.", "The first turn is good. After driving down, which way should Clover turn?" ],
+  "starter": [
+    {
+      "repeat": 3,
+      "do": [ "forward", "turn_right", "forward", "turn_right" ]
+    }
+  ],
+  "referenceSolution": [
+    {
+      "repeat": 3,
+      "do": [ "forward", "turn_right", "forward", "turn_left" ]
+    }
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 3,
+      "do": [ "forward", "turn_right", "forward", "turn_left" ]
+    },
+    "forward",
+    "back"
+  ]
+}

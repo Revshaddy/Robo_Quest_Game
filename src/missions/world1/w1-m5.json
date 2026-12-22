@@ -1,0 +1,39 @@
+{
+  "id": "w1-m5", "world": 1, "type": "build",
+  "title": "Pick Your Wheels",
+  "goal": "Pick wheels. Then drive to the charger.",
+  "goalPictures": ["wheels", "arrow", "charger"],
+  "skill": "Design: parts change what a robot can do",
+  "learned": "Every part is good at something. Your robot and your code work as a team.",
+  "grid": { "width": 6, "height": 4 },
+  "start": { "x": 0, "y": 2, "facing": "east" },
+  "objects": [
+    { "type": "charger", "x": 5, "y": 2 },
+    { "type": "bumps", "x": 2, "y": 2 },
+    { "type": "bumps", "x": 3, "y": 2 },
+    { "type": "gear", "x": 3, "y": 1 },
+    { "type": "wall", "look": "blocks", "x": 2, "y": 3 },
+    { "type": "wall", "look": "crate", "x": 3, "y": 3 },
+    { "type": "wall", "look": "crate", "x": 1, "y": 0 },
+    { "type": "wall", "look": "blocks", "x": 4, "y": 0 }
+  ],
+  "commands": ["forward", "turn_left", "turn_right", "back"],
+  "success": [{ "check": "robotAt", "x": 5, "y": 2 }],
+  "stars": { "maxBlocks": 10, "bonus": { "check": "collectedAll", "type": "gear" }, "bonusText": "Get the gold gear on the way." },
+  "hints": [
+    "What is on the floor between Jojo and the charger?",
+    "Big wheels can roll over crayons, but use more battery. Small wheels must go around.",
+    "With big wheels, start with forward, forward. With small wheels, start with a left turn, then forward."
+  ],
+  "build": {
+    "battery": 10,
+    "slots": [{ "id": "wheels", "options": ["smallWheels", "bigWheels"] }],
+    "solutions": [
+      { "build": { "wheels": "bigWheels" }, "program": ["forward", "forward", "forward", "forward", "forward"] },
+      { "build": { "wheels": "smallWheels" }, "program": ["turn_left", "forward", "turn_right", "forward", "forward", "forward", "forward", "forward", "turn_right", "forward"] }
+    ]
+  },
+  "referenceSolution": ["turn_left", "forward", "turn_right", "forward", "forward", "forward", "forward", "forward", "turn_right", "forward"],
+  "bonusSolution": ["turn_left", "forward", "turn_right", "forward", "forward", "forward", "forward", "forward", "turn_right", "forward"],
+  "bonusBuild": { "wheels": "smallWheels" }
+}

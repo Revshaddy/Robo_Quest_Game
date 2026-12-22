@@ -1,0 +1,27 @@
+{
+  "id": "w3-free",
+  "world": 3,
+  "title": "Free Play",
+  "goal": "Make your own robot world!",
+  "goalPictures": [ "robot", "loop", "gear" ],
+  "grid": { "width": 6, "height": 5 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "toy", "look": "shell", "x": 2, "y": 0 },
+    { "type": "wall", "look": "coral", "x": 5, "y": 0 },
+    { "type": "wall", "look": "coral", "x": 3, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 1, "y": 2 },
+    { "type": "toy", "look": "shell", "x": 5, "y": 2 },
+    { "type": "wall", "look": "rock", "x": 3, "y": 3 },
+    { "type": "toy", "look": "shell", "x": 0, "y": 4 },
+    { "type": "charger", "x": 5, "y": 4 }
+  ],
+  "commands": [ "repeat", "until", "if", "touching", "distance", "forward", "back", "turn_left", "turn_right" ],
+  "things": [
+    { "type": "wall", "look": "coral" },
+    { "type": "wall", "look": "rock" },
+    { "type": "toy", "look": "shell" },
+    { "type": "gear" },
+    { "type": "charger" }
+  ]
+}

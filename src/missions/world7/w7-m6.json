@@ -1,0 +1,101 @@
+{
+  "id": "w7-m6",
+  "world": 7,
+  "type": "challenge",
+  "title": "Sample Run",
+  "goal": "Collect all 4 crystals. Then return to the charger.",
+  "goalPictures": [
+    "crystal",
+    "motor",
+    "charger"
+  ],
+  "skill": "Functions with parameters, and lists",
+  "learned": "You wrote your own driving commands and gave the robot a list of stops.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 30, "heading": 90 },
+  "objects": [
+    { "type": "sample", "x": 100, "y": 30, "look": "crystal" },
+    { "type": "sample", "x": 170, "y": 70, "look": "crystal" },
+    { "type": "sample", "x": 170, "y": 110, "look": "crystal" },
+    { "type": "sample", "x": 90, "y": 110, "look": "crystal" },
+    { "type": "charger", "x": 30, "y": 70 },
+    { "type": "wall", "x": 70, "y": 56, "w": 60, "h": 26 }
+  ],
+  "commands": [
+    "set_motors",
+    "wait",
+    "encoder_left",
+    "encoder_right",
+    "heading",
+    "distance",
+    "log"
+  ],
+  "success": [
+    { "check": "collectedAll", "type": "sample" },
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 22,
+    "bonus": { "check": "timeUnder", "seconds": 24 },
+    "bonusText": "Finish in under 24 seconds."
+  },
+  "hints": [
+    "Nova has no drive_cm here. Can you make your own from the motors and encoders?",
+    "Write drive(cm) and turn_to(angle). Then keep the route in a list of pairs, such as (90, 140).",
+    "error = (angle - robot.heading() + 180) % 360 - 180 gives the turn that is left. How can the error set the motor power?"
+  ],
+  "referenceSolution": [
+    "def turn_left_over(angle):",
+    "    return (angle - robot.heading() + 180) % 360 - 180",
+    "",
+    "def turn_to(angle):",
+    "    error = turn_left_over(angle)",
+    "    while abs(error) > 2:",
+    "        power = max(8, min(40, abs(error)))",
+    "        if error < 0:",
+    "            power = -power",
+    "        robot.set_motors(power, -power)",
+    "        error = turn_left_over(angle)",
+    "",
+    "def drive(cm, angle):",
+    "    goal = robot.encoder_left() + robot.encoder_right() + cm * 36",
+    "    while robot.encoder_left() + robot.encoder_right() < goal:",
+    "        error = turn_left_over(angle)",
+    "        robot.set_motors(60 + error * 3, 60 - error * 3)",
+    "    robot.set_motors(0, 0)",
+    "",
+    "for angle, cm in [(90, 140), (180, 80), (270, 140), (0, 40)]:",
+    "    turn_to(angle)",
+    "    drive(cm, angle)"
+  ],
+  "bonusSolution": [
+    "def turn_left_over(angle):",
+    "    return (angle - robot.heading() + 180) % 360 - 180",
+    "",
+    "def turn_to(angle):",
+    "    error = turn_left_over(angle)",
+    "    while abs(error) > 3:",
+    "        power = max(12, min(70, abs(error)))",
+    "        if error < 0:",
+    "            power = -power",
+    "        robot.set_motors(power, -power)",
+    "        error = turn_left_over(angle)",
+    "",
+    "def drive(cm, angle):",
+    "    goal = robot.encoder_left() + robot.encoder_right() + cm * 36",
+    "    while robot.encoder_left() + robot.encoder_right() < goal:",
+    "        error = turn_left_over(angle)",
+    "        robot.set_motors(85 + error * 3, 85 - error * 3)",
+    "    robot.set_motors(0, 0)",
+    "",
+    "for angle, cm in [(90, 140), (180, 80), (270, 140), (0, 40)]:",
+    "    turn_to(angle)",
+    "    drive(cm, angle)"
+  ],
+  "noise": { "seed": 31, "left": 1.07, "sensor": 1 },
+  "timeLimit": 120
+}

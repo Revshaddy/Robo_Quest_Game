@@ -1,0 +1,102 @@
+{
+  "id": "w6-m5",
+  "world": 6,
+  "type": "build",
+  "title": "Pick Your Sensor",
+  "goal": "Choose a sensor. Stop on the charger near the rubble.",
+  "goalPictures": [
+    "bumper",
+    "sonar",
+    "charger"
+  ],
+  "skill": "Choosing a sensor",
+  "learned": "The bumper is free but must touch. The sonar sees ahead but uses battery.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 170, "y": 30, "w": 20, "h": 80 },
+    { "type": "charger", "x": 136, "y": 70 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "distance",
+    "touching"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 3,
+    "bonus": { "check": "batteryLeft", "min": 50 },
+    "bonusText": "Finish each round with at least 50 battery left."
+  },
+  "hints": [
+    "The rubble moves in each round. Which sensor would you trust?",
+    "The bumper works only when Ember is very close. Then Ember must back up. The sonar uses 1 battery for each look.",
+    "With the bumper: \"while not robot.touching():\" and drive 2 cm at a time. How can Ember go backwards after that?"
+  ],
+  "referenceSolution": [
+    "while not robot.touching():",
+    "    robot.drive_cm(2)",
+    "robot.drive_cm(-23)"
+  ],
+  "bonusSolution": [
+    "while robot.distance() > 28:",
+    "    robot.drive_cm(6)"
+  ],
+  "bonusBuild": {
+    "finder": "sonar"
+  },
+  "moreRounds": [
+    {
+      "objects": [
+        { "type": "wall", "x": 120, "y": 30, "w": 20, "h": 80 },
+        { "type": "charger", "x": 86, "y": 70 }
+      ]
+    },
+    {
+      "objects": [
+        { "type": "wall", "x": 150, "y": 30, "w": 20, "h": 80 },
+        { "type": "charger", "x": 116, "y": 70 }
+      ]
+    }
+  ],
+  "build": {
+    "battery": 180,
+    "slots": [
+      {
+        "id": "finder",
+        "options": [
+          "bumper",
+          "sonar"
+        ]
+      }
+    ],
+    "solutions": [
+      {
+        "build": {
+          "finder": "bumper"
+        },
+        "program": [
+          "while not robot.touching():",
+          "    robot.drive_cm(2)",
+          "robot.drive_cm(-23)"
+        ]
+      },
+      {
+        "build": {
+          "finder": "sonar"
+        },
+        "program": [
+          "while robot.distance() > 28:",
+          "    robot.drive_cm(6)"
+        ]
+      }
+    ]
+  }
+}

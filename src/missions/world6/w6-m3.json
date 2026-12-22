@@ -1,0 +1,74 @@
+{
+  "id": "w6-m3",
+  "world": 6,
+  "type": "mix",
+  "title": "Smoky Halls",
+  "goal": "Find the green pad at the end of the hall.",
+  "goalPictures": [
+    "turn",
+    "rubble",
+    "pad:green"
+  ],
+  "skill": "Decisions inside a while loop",
+  "learned": "One small program can find its way through different halls.",
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 20, "y": 20, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 0, "y": 40, "w": 160, "h": 60 },
+    { "type": "pad", "color": "green", "x": 5, "y": 110, "w": 30, "h": 20 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "distance",
+    "color"
+  ],
+  "success": [
+    { "check": "onColor", "color": "green" }
+  ],
+  "stars": {
+    "maxBlocks": 4,
+    "bonus": { "check": "drivenUnder", "cm": 445 },
+    "bonusText": "Drive no more than 445 cm in each round."
+  },
+  "hints": [
+    "What should Ember do at the end of a hall?",
+    "Keep going while the color is not green. If something is close, turn. If not, drive.",
+    "Turn 90 degrees when the distance is less than 12. What goes in the \"else\" part?"
+  ],
+  "referenceSolution": [
+    "while not robot.color() == 'green':",
+    "    if robot.distance() < 12:",
+    "        robot.turn_deg(90)",
+    "    else:",
+    "        robot.drive_cm(5)"
+  ],
+  "bonusSolution": [
+    "while not robot.color() == 'green':",
+    "    if robot.distance() < 12:",
+    "        robot.turn_deg(90)",
+    "    else:",
+    "        robot.drive_cm(5)"
+  ],
+  "tools": [
+    "while",
+    "if",
+    "logic",
+    "math"
+  ],
+  "moreRounds": [
+    {
+      "objects": [
+        { "type": "wall", "x": 0, "y": 40, "w": 100, "h": 60 },
+        { "type": "wall", "x": 140, "y": 0, "w": 60, "h": 140 },
+        { "type": "pad", "color": "green", "x": 35, "y": 110, "w": 25, "h": 20 },
+        { "type": "wall", "x": 0, "y": 100, "w": 20, "h": 40 }
+      ]
+    }
+  ],
+  "timeLimit": 90
+}

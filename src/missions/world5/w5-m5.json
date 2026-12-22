@@ -1,0 +1,101 @@
+{
+  "id": "w5-m5",
+  "world": 5,
+  "type": "build",
+  "title": "Pick Your Tires",
+  "goal": "Choose tires. Then get to the charger.",
+  "goalPictures": [
+    "chunkyTires",
+    "rough",
+    "charger"
+  ],
+  "skill": "Choosing tires",
+  "learned": "Chunky tires go straight but use more battery. Smooth tires save battery but need a way around.",
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "rough", "x": 80, "y": 30, "w": 40, "h": 80 },
+    { "type": "charger", "x": 170, "y": 70 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 6,
+    "bonus": { "check": "batteryLeft", "min": 100 },
+    "bonusText": "Finish with at least 100 battery left."
+  },
+  "hints": [
+    "What does the rough floor do to each kind of tire?",
+    "Chunky tires use 2 battery for each cm. Smooth tires use 1. How long is each route?",
+    "With smooth tires, turn left first and drive above the rough floor. Could a slanted path be shorter?"
+  ],
+  "referenceSolution": [
+    "robot.turn_deg(-90)",
+    "robot.drive_cm(55)",
+    "robot.turn_deg(90)",
+    "robot.drive_cm(140)",
+    "robot.turn_deg(90)",
+    "robot.drive_cm(55)"
+  ],
+  "bonusSolution": [
+    "robot.turn_deg(-43)",
+    "robot.drive_cm(63)",
+    "robot.turn_deg(43)",
+    "robot.drive_cm(48)",
+    "robot.turn_deg(43)",
+    "robot.drive_cm(63)"
+  ],
+  "tools": [
+    "repeat",
+    "variables",
+    "functions",
+    "math"
+  ],
+  "bonusBuild": {
+    "tires": "smoothTires"
+  },
+  "build": {
+    "battery": 290,
+    "slots": [
+      {
+        "id": "tires",
+        "options": [
+          "smoothTires",
+          "chunkyTires"
+        ]
+      }
+    ],
+    "solutions": [
+      {
+        "build": {
+          "tires": "smoothTires"
+        },
+        "program": [
+          "robot.turn_deg(-90)",
+          "robot.drive_cm(55)",
+          "robot.turn_deg(90)",
+          "robot.drive_cm(140)",
+          "robot.turn_deg(90)",
+          "robot.drive_cm(55)"
+        ]
+      },
+      {
+        "build": {
+          "tires": "chunkyTires"
+        },
+        "program": [
+          "robot.drive_cm(140)"
+        ]
+      }
+    ]
+  }
+}

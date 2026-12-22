@@ -1,0 +1,82 @@
+{
+  "id": "w6-m2",
+  "world": 6,
+  "type": "practice",
+  "title": "Two Warnings",
+  "goal": "Stop at the rubble or at the tape, whichever comes first.",
+  "goalPictures": [
+    "rubble",
+    "line",
+    "charger"
+  ],
+  "skill": "And, or, not",
+  "learned": "With \"and\", both things must be true to keep going.",
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 150, "y": 30, "w": 20, "h": 80 },
+    { "type": "charger", "x": 123, "y": 70 }
+  ],
+  "commands": [
+    "drive_cm",
+    "distance",
+    "light"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 2,
+    "bonus": { "check": "timeUnder", "seconds": 8 },
+    "bonusText": "Finish each round in under 8 seconds."
+  },
+  "hints": [
+    "What can stop Ember in each round?",
+    "Keep driving only when the path is clear AND the floor is bright.",
+    "Use \"while distance > 20 and light > 50\". Drive in small steps so Ember does not jump over the tape."
+  ],
+  "referenceSolution": [
+    "while robot.distance() > 20 and robot.light() > 50:",
+    "    robot.drive_cm(3)"
+  ],
+  "bonusSolution": [
+    "while robot.distance() > 20 and robot.light() > 50:",
+    "    robot.drive_cm(3)"
+  ],
+  "tools": [
+    "while",
+    "logic",
+    "if",
+    "math"
+  ],
+  "moreRounds": [
+    {
+      "lines": [
+        [
+          [90, 20],
+          [90, 120]
+        ]
+      ],
+      "objects": [
+        { "type": "wall", "x": 150, "y": 30, "w": 20, "h": 80 },
+        { "type": "charger", "x": 80, "y": 70 }
+      ]
+    },
+    {
+      "lines": [
+        [
+          [130, 20],
+          [130, 120]
+        ]
+      ],
+      "objects": [
+        { "type": "wall", "x": 170, "y": 30, "w": 20, "h": 80 },
+        { "type": "charger", "x": 120, "y": 70 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "w1-m3", "world": 1, "type": "mix",
+  "title": "Around the Corner",
+  "goal": "Turn the corner to reach the charger.",
+  "goalPictures": ["robot", "turn", "charger"],
+  "skill": "Direction: turning left and right",
+  "learned": "Turning changes where the robot faces. Then forward goes a new way.",
+  "grid": { "width": 5, "height": 5 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "charger", "x": 2, "y": 3 },
+    { "type": "gear", "x": 0, "y": 3 },
+    { "type": "wall", "look": "blocks", "x": 3, "y": 1 },
+    { "type": "wall", "look": "crate", "x": 1, "y": 2 },
+    { "type": "wall", "look": "blocks", "x": 3, "y": 3 }
+  ],
+  "commands": ["forward", "turn_left", "turn_right", "back"],
+  "success": [{ "check": "robotAt", "x": 2, "y": 3 }],
+  "stars": { "maxBlocks": 5, "bonus": { "check": "collectedAll", "type": "gear" }, "bonusText": "Get the gold gear on the way." },
+  "hints": [
+    "Which way is Jojo looking now? Which way should Jojo look later?",
+    "Look at the corner square, before the toy blocks. Jojo needs to turn there.",
+    "Start with forward, forward, then a turn. Which turn points to the charger?"
+  ],
+  "referenceSolution": ["forward", "forward", "turn_right", "forward", "forward"],
+  "bonusSolution": ["turn_right", "forward", "forward", "turn_left", "forward", "forward"]
+}

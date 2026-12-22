@@ -1,0 +1,47 @@
+{
+  "id": "w5-m1",
+  "world": 5,
+  "type": "learn",
+  "title": "Measure It",
+  "goal": "Drive Cog 80 cm to the charger.",
+  "goalPictures": [
+    "robot",
+    "ruler",
+    "charger"
+  ],
+  "skill": "Measured driving",
+  "learned": "You drove an exact distance. Real robots measure in centimeters too!",
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "charger", "x": 110, "y": 70 },
+    { "type": "wall", "x": 150, "y": 0, "w": 20, "h": 50 },
+    { "type": "wall", "x": 150, "y": 90, "w": 20, "h": 50 }
+  ],
+  "commands": [
+    "drive_cm"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 1,
+    "bonus": { "check": "drivenUnder", "cm": 85 },
+    "bonusText": "Drive no more than 85 cm."
+  },
+  "hints": [
+    "How far away is the charger?",
+    "Each floor square is 20 cm wide. Count the squares from the middle of Cog.",
+    "Put one \"drive cm\" block under the flag. 50 is not far enough. What number is?"
+  ],
+  "referenceSolution": [
+    "robot.drive_cm(80)"
+  ],
+  "bonusSolution": [
+    "robot.drive_cm(80)"
+  ]
+}

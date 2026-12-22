@@ -1,0 +1,52 @@
+{
+  "id": "w5-m2",
+  "world": 5,
+  "type": "practice",
+  "title": "Sharp Angles",
+  "goal": "Drive around the crates to the charger.",
+  "goalPictures": [
+    "robot",
+    "turn",
+    "charger"
+  ],
+  "skill": "Turning by degrees",
+  "learned": "A robot can turn by any angle, not just a quarter turn.",
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 110, "heading": 90 },
+  "objects": [
+    { "type": "charger", "x": 170, "y": 50 },
+    { "type": "wall", "x": 80, "y": 65, "w": 34, "h": 24 },
+    { "type": "gear", "x": 150, "y": 110 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 3,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Pick up the gear on the way."
+  },
+  "hints": [
+    "Which way must Cog turn, and is it a big turn or a small one?",
+    "90 degrees is a square corner. 45 degrees is half of that. A minus number turns left.",
+    "Drive 80 cm first. Then turn -45 degrees. How far is it from there?"
+  ],
+  "referenceSolution": [
+    "robot.drive_cm(80)",
+    "robot.turn_deg(-45)",
+    "robot.drive_cm(85)"
+  ],
+  "bonusSolution": [
+    "robot.drive_cm(120)",
+    "robot.turn_deg(-72)",
+    "robot.drive_cm(63)"
+  ]
+}

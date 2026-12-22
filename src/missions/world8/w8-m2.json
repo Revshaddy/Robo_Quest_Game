@@ -1,0 +1,74 @@
+{
+  "id": "w8-m2",
+  "world": 8,
+  "type": "practice",
+  "title": "Middle of the Road",
+  "goal": "Use the laser scan to stay in the middle of the tunnel.",
+  "goalPictures": [
+    "scan",
+    "wall",
+    "pad:green"
+  ],
+  "skill": "Scanning distances by angle",
+  "learned": "You turned a list of distances into steering.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 20, "y": 100, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 0, "y": 0, "w": 80, "h": 68 },
+    { "type": "wall", "x": 80, "y": 0, "w": 120, "h": 30 },
+    { "type": "wall", "x": 0, "y": 128, "w": 140, "h": 12 },
+    { "type": "wall", "x": 118, "y": 90, "w": 82, "h": 50 },
+    { "type": "pad", "color": "green", "x": 176, "y": 34, "w": 24, "h": 52 }
+  ],
+  "commands": [
+    "set_motors",
+    "scan",
+    "color",
+    "log",
+    "wait"
+  ],
+  "success": [
+    { "check": "onColor", "color": "green" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "logged", "min": 10 },
+    "bonusText": "Log the steering error at least 10 times in each round."
+  },
+  "hints": [
+    "robot.scan() gives distances by angle: 0 is ahead, 90 is right, -90 is left. What if left and right are equal?",
+    "Compare the space on the slanted sides, 45 and -45. More space on the right means steer right.",
+    "error = view[45] - view[-45]. Use it like the line error in the last mission. How big should the gain be?"
+  ],
+  "referenceSolution": [
+    "while robot.color() != \"green\":",
+    "    view = robot.scan()",
+    "    error = max(-20, min(20, view[45] - view[-45]))",
+    "    robot.set_motors(35 + error, 35 - error)"
+  ],
+  "bonusSolution": [
+    "while robot.color() != \"green\":",
+    "    view = robot.scan()",
+    "    error = max(-20, min(20, view[45] - view[-45]))",
+    "    robot.log(\"error\", error)",
+    "    robot.set_motors(35 + error, 35 - error)"
+  ],
+  "noise": { "seed": 51, "sensor": 1 },
+  "moreRounds": [
+    {
+      "start": { "x": 20, "y": 40, "heading": 90 },
+      "objects": [
+        { "type": "wall", "x": 0, "y": 72, "w": 80, "h": 68 },
+        { "type": "wall", "x": 80, "y": 110, "w": 120, "h": 30 },
+        { "type": "wall", "x": 0, "y": 0, "w": 140, "h": 12 },
+        { "type": "wall", "x": 118, "y": 0, "w": 82, "h": 50 },
+        { "type": "pad", "color": "green", "x": 176, "y": 54, "w": 24, "h": 52 }
+      ],
+      "noise": { "seed": 52, "sensor": 1 }
+    }
+  ]
+}

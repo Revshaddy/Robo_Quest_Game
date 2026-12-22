@@ -1,0 +1,27 @@
+{
+  "id": "w1-m2", "world": 1, "type": "practice",
+  "title": "The Ball Rolled Away",
+  "goal": "Get the ball. Then drive to the charger.",
+  "goalPictures": ["ball", "arrow", "charger"],
+  "skill": "Direction: forward and back",
+  "learned": "Forward and back are different. The order of your steps matters.",
+  "grid": { "width": 6, "height": 4 },
+  "start": { "x": 2, "y": 2, "facing": "east" },
+  "objects": [
+    { "type": "toy", "look": "ball", "x": 0, "y": 2 },
+    { "type": "charger", "x": 4, "y": 2 },
+    { "type": "gear", "x": 5, "y": 2 },
+    { "type": "wall", "look": "crate", "x": 1, "y": 0 },
+    { "type": "wall", "look": "blocks", "x": 4, "y": 0 }
+  ],
+  "commands": ["forward", "back"],
+  "success": [{ "check": "collectedAll", "type": "toy" }, { "check": "robotAt", "x": 4, "y": 2 }],
+  "stars": { "maxBlocks": 6, "bonus": { "check": "collectedAll", "type": "gear" }, "bonusText": "Get the gold gear too." },
+  "hints": [
+    "Where is the ball? Is it in front of Jojo, or behind?",
+    "Look at the squares behind Jojo. Which block goes that way?",
+    "Start with back, back. Now Jojo has the ball. What comes next?"
+  ],
+  "referenceSolution": ["back", "back", "forward", "forward", "forward", "forward"],
+  "bonusSolution": ["back", "back", "forward", "forward", "forward", "forward", "forward", "back"]
+}

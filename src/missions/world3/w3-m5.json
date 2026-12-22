@@ -1,0 +1,81 @@
+{
+  "id": "w3-m5",
+  "world": 3,
+  "type": "build",
+  "title": "Choose a Sensor",
+  "goal": "Pick a sensor. Stop 1 square before the reef.",
+  "goalPictures": [ "distanceSensor", "coral", "charger" ],
+  "skill": "Design: different sensors, different programs",
+  "learned": "Both sensors can do the job, but each one needs its own program. Looking far uses battery.",
+  "grid": { "width": 7, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "rock", "x": 0, "y": 0 },
+    { "type": "wall", "look": "coral", "x": 3, "y": 0 },
+    { "type": "charger", "x": 2, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 4, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 2, "y": 2 },
+    { "type": "wall", "look": "coral", "x": 6, "y": 2 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "wall", "look": "coral", "x": 0, "y": 0 },
+      { "type": "wall", "look": "rock", "x": 3, "y": 0 },
+      { "type": "charger", "x": 4, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 6, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 2, "y": 2 },
+      { "type": "wall", "look": "rock", "x": 5, "y": 2 }
+    ],
+    [
+      { "type": "wall", "look": "rock", "x": 2, "y": 0 },
+      { "type": "wall", "look": "coral", "x": 5, "y": 0 },
+      { "type": "charger", "x": 3, "y": 1 },
+      { "type": "wall", "look": "rock", "x": 5, "y": 1 },
+      { "type": "wall", "look": "rock", "x": 0, "y": 2 },
+      { "type": "wall", "look": "coral", "x": 4, "y": 2 }
+    ]
+  ],
+  "commands": [ "until", "touching", "distance", "forward", "back" ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 4,
+    "bonus": { "check": "batteryLeft", "min": 5 },
+    "bonusText": "Finish every round with 5 or more battery left."
+  },
+  "hints": [ "What does each sensor tell Bubbles?", "The touch sensor only knows when Bubbles is at the reef. Then the charger is one square behind.", "Touch: repeat until touching, then one more block. Distance: on the charger, how many clear squares are ahead?" ],
+  "bonusBuild": { "sensor": "touchSensor" },
+  "build": {
+    "battery": 12,
+    "slots": [
+      {
+        "id": "sensor",
+        "options": [ "touchSensor", "distanceSensor" ]
+      }
+    ],
+    "solutions": [
+      {
+        "build": { "sensor": "touchSensor" },
+        "program": [
+          { "until": { "touching": true }, "do": [ "forward" ] },
+          "back"
+        ]
+      },
+      {
+        "build": { "sensor": "distanceSensor" },
+        "program": [
+          { "until": { "distance": "<", "than": 2 }, "do": [ "forward" ] }
+        ]
+      }
+    ]
+  },
+  "referenceSolution": [
+    { "until": { "touching": true }, "do": [ "forward" ] },
+    "back"
+  ],
+  "bonusSolution": [
+    { "until": { "touching": true }, "do": [ "forward" ] },
+    "back"
+  ]
+}

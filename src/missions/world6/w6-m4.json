@@ -1,0 +1,61 @@
+{
+  "id": "w6-m4",
+  "world": 6,
+  "type": "fix",
+  "title": "Spinning Around",
+  "goal": "Ember never stops turning. Fix the program!",
+  "goalPictures": [
+    "wrench",
+    "compass",
+    "charger"
+  ],
+  "skill": "Debugging Python",
+  "learned": "You fixed real Python! An exact match is easy to miss, so a range is safer.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 40, "y": 110, "heading": 0 },
+  "objects": [
+    { "type": "charger", "x": 139, "y": 62 },
+    { "type": "wall", "x": 60, "y": 20, "w": 20, "h": 40 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "heading"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 3,
+    "bonus": { "check": "timeUnder", "seconds": 6 },
+    "bonusText": "Finish in under 6 seconds."
+  },
+  "hints": [
+    "Run it and watch. When should the turning stop?",
+    "The heading goes 0, 8, 16 ... 56, 64. Is it ever exactly 60?",
+    "\"!=\" means \"is not equal to\". Which sign means \"is less than\"?"
+  ],
+  "referenceSolution": [
+    "# Turn until Ember faces the signal, then drive to it.",
+    "while robot.heading() < 60:",
+    "    robot.turn_deg(8)",
+    "robot.drive_cm(110)"
+  ],
+  "bonusSolution": [
+    "# Turn until Ember faces the signal, then drive to it.",
+    "while robot.heading() < 60:",
+    "    robot.turn_deg(8)",
+    "robot.drive_cm(110)"
+  ],
+  "starter": [
+    "# Turn until Ember faces the signal, then drive to it.",
+    "while robot.heading() != 60:",
+    "    robot.turn_deg(8)",
+    "robot.drive_cm(110)"
+  ],
+  "timeLimit": 30
+}

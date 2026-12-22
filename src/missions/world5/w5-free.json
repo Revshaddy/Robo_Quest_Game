@@ -1,0 +1,51 @@
+{
+  "id": "w5-free",
+  "world": 5,
+  "title": "Free Play",
+  "goal": "Make your own factory floor!",
+  "goalPictures": [
+    "robot",
+    "gear",
+    "box"
+  ],
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "item", "x": 110, "y": 70, "look": "box" },
+    { "type": "dropzone", "x": 150, "y": 50, "w": 40, "h": 40 },
+    { "type": "gear", "x": 110, "y": 30 }
+  ],
+  "lines": [
+    [
+      [60, 20],
+      [60, 120]
+    ]
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "wait",
+    "pick_up",
+    "drop",
+    "distance",
+    "touching",
+    "color",
+    "light",
+    "heading"
+  ],
+  "timeLimit": 120,
+  "carries": 3,
+  "tools": [
+    "repeat",
+    "while",
+    "if",
+    "variables",
+    "functions",
+    "math",
+    "logic"
+  ]
+}

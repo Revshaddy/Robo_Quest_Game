@@ -1,0 +1,31 @@
+{
+  "id": "w1-m6", "world": 1, "type": "challenge",
+  "title": "Tidy the Workshop",
+  "goal": "Get all 3 toys. Then drive to the charger.",
+  "goalPictures": ["ball", "car", "duck", "arrow", "charger"],
+  "skill": "Planning: choose your own path",
+  "learned": "You planned a long path all by yourself. There is more than one good way!",
+  "grid": { "width": 6, "height": 5 },
+  "start": { "x": 0, "y": 4, "facing": "north" },
+  "objects": [
+    { "type": "toy", "look": "ball", "x": 0, "y": 2 },
+    { "type": "toy", "look": "car", "x": 2, "y": 2 },
+    { "type": "toy", "look": "duck", "x": 4, "y": 3 },
+    { "type": "charger", "x": 4, "y": 0 },
+    { "type": "gear", "x": 2, "y": 0 },
+    { "type": "wall", "look": "blocks", "x": 1, "y": 3 },
+    { "type": "wall", "look": "crate", "x": 1, "y": 1 },
+    { "type": "wall", "look": "blocks", "x": 3, "y": 1 },
+    { "type": "wall", "look": "crate", "x": 5, "y": 4 }
+  ],
+  "commands": ["forward", "turn_left", "turn_right", "back"],
+  "success": [{ "check": "collectedAll", "type": "toy" }, { "check": "robotAt", "x": 4, "y": 0 }],
+  "stars": { "maxBlocks": 14, "bonus": { "check": "collectedAll", "type": "gear" }, "bonusText": "Get the gold gear too." },
+  "hints": [
+    "Which toy will you get first? Point to a path with your finger.",
+    "Try one toy at a time. Press Run to test after each toy.",
+    "Start with forward, forward to get the ball. Then turn right for the next toy."
+  ],
+  "referenceSolution": ["forward", "forward", "turn_right", "forward", "forward", "forward", "forward", "turn_right", "forward", "turn_left", "turn_left", "forward", "forward", "forward"],
+  "bonusSolution": ["forward", "forward", "turn_right", "forward", "forward", "turn_left", "forward", "forward", "back", "back", "turn_right", "forward", "forward", "turn_right", "forward", "back", "back", "back"]
+}

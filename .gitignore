@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-*
+test-results
+playwright-report
+.env*
+*.local
+.claude
+# The owner's working brief stays private
+Robot Quest Game Build Prompt.md

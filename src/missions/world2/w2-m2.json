@@ -1,0 +1,57 @@
+{
+  "id": "w2-m2",
+  "world": 2,
+  "type": "practice",
+  "title": "Carrot Delivery",
+  "goal": "Pick up the carrot. Drop it in the wheelbarrow.",
+  "goalPictures": [ "carrot", "arrow", "barrow" ],
+  "skill": "Gripper: pick up and drop",
+  "learned": "A gripper is a robot hand. It must be in the right place to pick up and drop.",
+  "grid": { "width": 7, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "hay", "x": 0, "y": 0 },
+    { "type": "wall", "look": "fence", "x": 3, "y": 0 },
+    { "type": "wall", "look": "hay", "x": 6, "y": 0 },
+    { "type": "item", "look": "carrot", "x": 3, "y": 1 },
+    { "type": "bin", "look": "barrow", "x": 5, "y": 1 },
+    { "type": "gear", "x": 6, "y": 1 },
+    { "type": "wall", "look": "fence", "x": 1, "y": 2 },
+    { "type": "wall", "look": "hay", "x": 5, "y": 2 }
+  ],
+  "commands": [ "repeat", "forward", "back", "pick_up", "drop" ],
+  "success": [
+    { "check": "delivered" }
+  ],
+  "stars": {
+    "maxBlocks": 6,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too."
+  },
+  "hints": [ "Where must Clover be to pick up the carrot?", "Clover picks up what is on the same square. Drive onto the carrot first.", "Start with a loop: three times forward. Then pick up. What comes next?" ],
+  "referenceSolution": [
+    {
+      "repeat": 3,
+      "do": [ "forward" ]
+    },
+    "pick_up",
+    {
+      "repeat": 2,
+      "do": [ "forward" ]
+    },
+    "drop"
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 3,
+      "do": [ "forward" ]
+    },
+    "pick_up",
+    {
+      "repeat": 2,
+      "do": [ "forward" ]
+    },
+    "drop",
+    "forward"
+  ]
+}

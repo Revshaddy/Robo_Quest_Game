@@ -1,0 +1,82 @@
+{
+  "id": "w4-m3",
+  "world": 4,
+  "type": "mix",
+  "title": "Only the Blue Ones",
+  "goal": "Pick up all the blue bottles. Leave the red cans.",
+  "goalPictures": [ "bottle:blue", "loop", "gripper" ],
+  "skill": "A choice inside a loop",
+  "learned": "Loop and if together: the robot checked every single one, and picked only what you wanted.",
+  "grid": { "width": 7, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "building", "x": 0, "y": 0 },
+    { "type": "wall", "look": "cone", "x": 3, "y": 0 },
+    { "type": "wall", "look": "building", "x": 6, "y": 0 },
+    { "type": "item", "look": "bottle", "color": "blue", "x": 2, "y": 1 },
+    { "type": "item", "look": "can", "color": "red", "x": 3, "y": 1 },
+    { "type": "item", "look": "bottle", "color": "blue", "x": 4, "y": 1 },
+    { "type": "item", "look": "bottle", "color": "blue", "x": 5, "y": 1 },
+    { "type": "gear", "x": 6, "y": 1 },
+    { "type": "wall", "look": "cone", "x": 0, "y": 2 },
+    { "type": "wall", "look": "building", "x": 3, "y": 2 },
+    { "type": "wall", "look": "cone", "x": 6, "y": 2 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "wall", "look": "cone", "x": 0, "y": 0 },
+      { "type": "wall", "look": "building", "x": 3, "y": 0 },
+      { "type": "wall", "look": "cone", "x": 6, "y": 0 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 1, "y": 1 },
+      { "type": "item", "look": "can", "color": "red", "x": 2, "y": 1 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 3, "y": 1 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 5, "y": 1 },
+      { "type": "gear", "x": 6, "y": 1 },
+      { "type": "wall", "look": "building", "x": 0, "y": 2 },
+      { "type": "wall", "look": "cone", "x": 3, "y": 2 },
+      { "type": "wall", "look": "building", "x": 6, "y": 2 }
+    ],
+    [
+      { "type": "wall", "look": "building", "x": 0, "y": 0 },
+      { "type": "wall", "look": "cone", "x": 2, "y": 0 },
+      { "type": "wall", "look": "cone", "x": 5, "y": 0 },
+      { "type": "item", "look": "can", "color": "red", "x": 2, "y": 1 },
+      { "type": "item", "look": "can", "color": "red", "x": 3, "y": 1 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 4, "y": 1 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 5, "y": 1 },
+      { "type": "gear", "x": 6, "y": 1 },
+      { "type": "wall", "look": "building", "x": 2, "y": 2 },
+      { "type": "wall", "look": "cone", "x": 4, "y": 2 }
+    ]
+  ],
+  "commands": [ "repeat", "if", "color", "forward", "back", "turn_left", "turn_right", "pick_up", "drop" ],
+  "success": [
+    { "check": "holding", "color": "blue" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear at the end, in every round."
+  },
+  "hints": [ "Some squares are empty, some are red and some are blue. What should Rusty do on each one?", "Rusty must look on every square. Put the \"if\" inside the loop, after forward.", "Repeat 5 times: forward, then \"if color is blue\". What goes inside the \"if\"?" ],
+  "carries": 9,
+  "referenceSolution": [
+    {
+      "repeat": 5,
+      "do": [
+        "forward",
+        { "if": { "color": "blue" }, "do": [ "pick_up" ] }
+      ]
+    }
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 5,
+      "do": [
+        "forward",
+        { "if": { "color": "blue" }, "do": [ "pick_up" ] }
+      ]
+    },
+    "forward"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "w6-free",
+  "world": 6,
+  "title": "Free Play",
+  "goal": "Make your own rescue!",
+  "goalPictures": [
+    "robot",
+    "rubble",
+    "kit"
+  ],
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 80, "y": 20, "w": 20, "h": 40 },
+    { "type": "wall", "x": 120, "y": 80, "w": 20, "h": 40 },
+    { "type": "item", "x": 170, "y": 30, "look": "kit" },
+    { "type": "pad", "color": "green", "x": 20, "y": 110, "w": 20, "h": 20 }
+  ],
+  "lines": [],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "wait",
+    "pick_up",
+    "drop",
+    "distance",
+    "touching",
+    "color",
+    "light",
+    "heading"
+  ],
+  "timeLimit": 120,
+  "carries": 3
+}

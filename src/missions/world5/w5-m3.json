@@ -1,0 +1,63 @@
+{
+  "id": "w5-m3",
+  "world": 5,
+  "type": "mix",
+  "title": "The Growing Spiral",
+  "goal": "Collect every gear in the spiral. Finish on the charger.",
+  "goalPictures": [
+    "gear",
+    "loop",
+    "charger"
+  ],
+  "skill": "Variables",
+  "learned": "You changed a variable inside a loop, so each side got longer.",
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 100, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "gear", "x": 120, "y": 110 },
+    { "type": "gear", "x": 60, "y": 110 },
+    { "type": "gear", "x": 60, "y": 30 },
+    { "type": "charger", "x": 160, "y": 30 }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg"
+  ],
+  "success": [
+    { "check": "collectedAll", "type": "gear" },
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "drivenUnder", "cm": 305 },
+    "bonusText": "Drive no more than 305 cm."
+  },
+  "hints": [
+    "How long is the first side? How long is the next one?",
+    "Every side is 20 cm longer than the last. A variable can remember the length.",
+    "Set \"side\" to 20. Then repeat: drive \"side\" cm, turn 90 degrees, and change \"side\". By how much?"
+  ],
+  "referenceSolution": [
+    "side = 20",
+    "for i in range(5):",
+    "    robot.drive_cm(side)",
+    "    robot.turn_deg(90)",
+    "    side = side + 20"
+  ],
+  "bonusSolution": [
+    "side = 20",
+    "for i in range(5):",
+    "    robot.drive_cm(side)",
+    "    robot.turn_deg(90)",
+    "    side = side + 20"
+  ],
+  "tools": [
+    "repeat",
+    "variables",
+    "math"
+  ]
+}

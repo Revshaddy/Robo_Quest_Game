@@ -1,0 +1,100 @@
+{
+  "id": "w4-m6",
+  "world": 4,
+  "type": "challenge",
+  "title": "The Sorting Street",
+  "goal": "Sort every item. Then drive to the charger.",
+  "goalPictures": [ "can:red", "bottle:blue", "bin", "charger" ],
+  "skill": "Sorting: a complete robot program",
+  "learned": "You built a sorting machine! Real recycling centers use the same idea.",
+  "grid": { "width": 6, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "bin", "look": "bin", "color": "red", "x": 1, "y": 0 },
+    { "type": "bin", "look": "bin", "color": "red", "x": 2, "y": 0 },
+    { "type": "bin", "look": "bin", "color": "red", "x": 3, "y": 0 },
+    { "type": "wall", "look": "cone", "x": 5, "y": 0 },
+    { "type": "item", "look": "can", "color": "red", "x": 1, "y": 1 },
+    { "type": "item", "look": "bottle", "color": "blue", "x": 2, "y": 1 },
+    { "type": "item", "look": "can", "color": "red", "x": 3, "y": 1 },
+    { "type": "charger", "x": 4, "y": 1 },
+    { "type": "gear", "x": 5, "y": 1 },
+    { "type": "bin", "look": "bin", "color": "blue", "x": 1, "y": 2 },
+    { "type": "bin", "look": "bin", "color": "blue", "x": 2, "y": 2 },
+    { "type": "bin", "look": "bin", "color": "blue", "x": 3, "y": 2 },
+    { "type": "wall", "look": "building", "x": 5, "y": 2 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "bin", "look": "bin", "color": "red", "x": 1, "y": 0 },
+      { "type": "bin", "look": "bin", "color": "red", "x": 2, "y": 0 },
+      { "type": "bin", "look": "bin", "color": "red", "x": 3, "y": 0 },
+      { "type": "wall", "look": "building", "x": 5, "y": 0 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 1, "y": 1 },
+      { "type": "item", "look": "can", "color": "red", "x": 2, "y": 1 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 3, "y": 1 },
+      { "type": "charger", "x": 4, "y": 1 },
+      { "type": "gear", "x": 5, "y": 1 },
+      { "type": "bin", "look": "bin", "color": "blue", "x": 1, "y": 2 },
+      { "type": "bin", "look": "bin", "color": "blue", "x": 2, "y": 2 },
+      { "type": "bin", "look": "bin", "color": "blue", "x": 3, "y": 2 },
+      { "type": "wall", "look": "cone", "x": 5, "y": 2 }
+    ],
+    [
+      { "type": "bin", "look": "bin", "color": "red", "x": 1, "y": 0 },
+      { "type": "bin", "look": "bin", "color": "red", "x": 2, "y": 0 },
+      { "type": "bin", "look": "bin", "color": "red", "x": 3, "y": 0 },
+      { "type": "wall", "look": "cone", "x": 5, "y": 0 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 1, "y": 1 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 2, "y": 1 },
+      { "type": "item", "look": "can", "color": "red", "x": 3, "y": 1 },
+      { "type": "charger", "x": 4, "y": 1 },
+      { "type": "gear", "x": 5, "y": 1 },
+      { "type": "bin", "look": "bin", "color": "blue", "x": 1, "y": 2 },
+      { "type": "bin", "look": "bin", "color": "blue", "x": 2, "y": 2 },
+      { "type": "bin", "look": "bin", "color": "blue", "x": 3, "y": 2 },
+      { "type": "wall", "look": "building", "x": 5, "y": 2 }
+    ]
+  ],
+  "commands": [ "repeat", "if_else", "if", "color", "forward", "back", "turn_left", "turn_right", "pick_up", "drop" ],
+  "success": [
+    { "check": "delivered" },
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 17,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear past the charger, in every round."
+  },
+  "hints": [ "Can you sort just the first item, in every round?", "After each item, Rusty must be back in the middle, facing the same way.", "For red: pick up, turn left, forward, drop, back, turn right. What changes for blue?" ],
+  "referenceSolution": [
+    {
+      "repeat": 3,
+      "do": [
+        "forward",
+        {
+          "if": { "color": "red" },
+          "do": [ "pick_up", "turn_left", "forward", "drop", "back", "turn_right" ],
+          "else": [ "pick_up", "turn_right", "forward", "drop", "back", "turn_left" ]
+        }
+      ]
+    },
+    "forward"
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 3,
+      "do": [
+        "forward",
+        {
+          "if": { "color": "red" },
+          "do": [ "pick_up", "turn_left", "forward", "drop", "back", "turn_right" ],
+          "else": [ "pick_up", "turn_right", "forward", "drop", "back", "turn_left" ]
+        }
+      ]
+    },
+    "forward",
+    "forward",
+    "back"
+  ]
+}

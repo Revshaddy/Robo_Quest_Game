@@ -1,0 +1,26 @@
+{
+  "id": "w1-m1", "world": 1, "type": "learn",
+  "title": "Wake Up, Jojo!",
+  "goal": "Drive Jojo to the charger.",
+  "goalPictures": ["robot", "arrow", "charger"],
+  "skill": "Sequence: one step after another",
+  "learned": "A robot does each step in order, one at a time.",
+  "grid": { "width": 5, "height": 5 },
+  "start": { "x": 0, "y": 2, "facing": "east" },
+  "objects": [
+    { "type": "charger", "x": 3, "y": 2 },
+    { "type": "wall", "look": "blocks", "x": 1, "y": 0 },
+    { "type": "wall", "look": "crate", "x": 4, "y": 4 }
+  ],
+  "commands": ["forward"],
+  "success": [{ "check": "robotAt", "x": 3, "y": 2 }],
+  "stars": { "maxBlocks": 3, "bonus": { "check": "noCollisions" }, "bonusText": "Drive with no bumps." },
+  "hints": [
+    "How many squares away is the charger?",
+    "Count each square Jojo must cross.",
+    "Start with two forward blocks. Is that enough?"
+  ],
+  "guided": true,
+  "referenceSolution": ["forward", "forward", "forward"],
+  "bonusSolution": ["forward", "forward", "forward"]
+}

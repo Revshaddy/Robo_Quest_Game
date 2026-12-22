@@ -1,0 +1,132 @@
+{
+  "id": "w2-m5",
+  "world": 2,
+  "type": "build",
+  "title": "Pumpkin Pickup",
+  "goal": "Pick an arm. Bring both pumpkins to the wheelbarrow.",
+  "goalPictures": [ "gripper", "pumpkin", "barrow" ],
+  "skill": "Design: carrying more costs more power",
+  "learned": "A bigger basket means fewer trips, but it uses more battery. Engineers choose what fits the job.",
+  "grid": { "width": 5, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "hay", "x": 2, "y": 0 },
+    { "type": "wall", "look": "fence", "x": 4, "y": 0 },
+    { "type": "bin", "look": "barrow", "x": 0, "y": 1 },
+    { "type": "item", "look": "pumpkin", "x": 2, "y": 1 },
+    { "type": "item", "look": "pumpkin", "x": 3, "y": 1 },
+    { "type": "gear", "x": 4, "y": 1 },
+    { "type": "wall", "look": "hay", "x": 0, "y": 2 },
+    { "type": "wall", "look": "fence", "x": 3, "y": 2 }
+  ],
+  "commands": [ "repeat", "forward", "back", "turn_left", "turn_right", "pick_up", "drop" ],
+  "success": [
+    { "check": "delivered" }
+  ],
+  "stars": {
+    "maxBlocks": 12,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too."
+  },
+  "hints": [ "How many pumpkins can each arm carry?", "The gripper needs two trips. The basket needs one trip, but every square costs more battery.", "With the gripper, start: two times forward, pick up, two times back, drop. With the basket, get both before you go back." ],
+  "bonusBuild": { "arm": "gripper" },
+  "build": {
+    "battery": 12,
+    "slots": [
+      {
+        "id": "arm",
+        "options": [ "gripper", "basket" ]
+      }
+    ],
+    "solutions": [
+      {
+        "build": { "arm": "gripper" },
+        "program": [
+          {
+            "repeat": 2,
+            "do": [ "forward" ]
+          },
+          "pick_up",
+          {
+            "repeat": 2,
+            "do": [ "back" ]
+          },
+          "drop",
+          {
+            "repeat": 3,
+            "do": [ "forward" ]
+          },
+          "pick_up",
+          {
+            "repeat": 3,
+            "do": [ "back" ]
+          },
+          "drop"
+        ]
+      },
+      {
+        "build": { "arm": "basket" },
+        "program": [
+          {
+            "repeat": 2,
+            "do": [ "forward" ]
+          },
+          "pick_up",
+          "forward",
+          "pick_up",
+          {
+            "repeat": 3,
+            "do": [ "back" ]
+          },
+          "drop",
+          "drop"
+        ]
+      }
+    ]
+  },
+  "referenceSolution": [
+    {
+      "repeat": 2,
+      "do": [ "forward" ]
+    },
+    "pick_up",
+    {
+      "repeat": 2,
+      "do": [ "back" ]
+    },
+    "drop",
+    {
+      "repeat": 3,
+      "do": [ "forward" ]
+    },
+    "pick_up",
+    {
+      "repeat": 3,
+      "do": [ "back" ]
+    },
+    "drop"
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 2,
+      "do": [ "forward" ]
+    },
+    "pick_up",
+    {
+      "repeat": 2,
+      "do": [ "back" ]
+    },
+    "drop",
+    {
+      "repeat": 4,
+      "do": [ "forward" ]
+    },
+    "back",
+    "pick_up",
+    {
+      "repeat": 3,
+      "do": [ "back" ]
+    },
+    "drop"
+  ]
+}

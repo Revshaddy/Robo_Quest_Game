@@ -1,0 +1,51 @@
+{
+  "id": "w3-m1",
+  "world": 3,
+  "type": "learn",
+  "title": "Feel the Reef",
+  "goal": "Swim until Bubbles touches the reef.",
+  "goalPictures": [ "robot", "coral", "charger" ],
+  "skill": "Repeat until, with a touch sensor",
+  "learned": "A touch sensor lets a robot stop by itself, even when nobody knows how far it is.",
+  "grid": { "width": 7, "height": 3 },
+  "start": { "x": 0, "y": 1, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "coral", "x": 2, "y": 0 },
+    { "type": "wall", "look": "rock", "x": 5, "y": 0 },
+    { "type": "charger", "x": 3, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 4, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 1, "y": 2 },
+    { "type": "wall", "look": "coral", "x": 5, "y": 2 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "wall", "look": "rock", "x": 1, "y": 0 },
+      { "type": "wall", "look": "coral", "x": 6, "y": 0 },
+      { "type": "charger", "x": 5, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 6, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 0, "y": 2 },
+      { "type": "wall", "look": "rock", "x": 3, "y": 2 }
+    ],
+    [
+      { "type": "wall", "look": "coral", "x": 3, "y": 0 },
+      { "type": "wall", "look": "rock", "x": 6, "y": 0 },
+      { "type": "charger", "x": 2, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 3, "y": 1 },
+      { "type": "wall", "look": "rock", "x": 0, "y": 2 },
+      { "type": "wall", "look": "coral", "x": 5, "y": 2 }
+    ]
+  ],
+  "commands": [ "until", "touching", "forward" ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": { "maxBlocks": 3, "bonus": { "check": "noCollisions" }, "bonusText": "Swim with no bumps." },
+  "hints": [ "Look at rounds 1, 2 and 3. What changes? What stays the same?", "The reef moves, so counting will not work. What can Bubbles feel?", "Use \"repeat until\". Put \"touching?\" in the gap. What goes inside?" ],
+  "guided": true,
+  "referenceSolution": [
+    { "until": { "touching": true }, "do": [ "forward" ] }
+  ],
+  "bonusSolution": [
+    { "until": { "touching": true }, "do": [ "forward" ] }
+  ]
+}

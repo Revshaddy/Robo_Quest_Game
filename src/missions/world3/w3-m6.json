@@ -1,0 +1,89 @@
+{
+  "id": "w3-m6",
+  "world": 3,
+  "type": "challenge",
+  "title": "The Spiral Cave",
+  "goal": "Find the charger in the middle of the cave.",
+  "goalPictures": [ "robot", "coral", "charger" ],
+  "skill": "Combining loops and sensors",
+  "learned": "One short program solved two different caves. That is the power of sensors!",
+  "grid": { "width": 7, "height": 5 },
+  "start": { "x": 1, "y": 0, "facing": "east" },
+  "objects": [
+    { "type": "gear", "x": 0, "y": 0 },
+    { "type": "wall", "look": "coral", "x": 6, "y": 0 },
+    { "type": "wall", "look": "coral", "x": 0, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 1, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 2, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 3, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 4, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 6, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 0, "y": 2 },
+    { "type": "charger", "x": 3, "y": 2 },
+    { "type": "wall", "look": "coral", "x": 4, "y": 2 },
+    { "type": "wall", "look": "coral", "x": 6, "y": 2 },
+    { "type": "wall", "look": "rock", "x": 0, "y": 3 },
+    { "type": "wall", "look": "coral", "x": 2, "y": 3 },
+    { "type": "wall", "look": "rock", "x": 3, "y": 3 },
+    { "type": "wall", "look": "coral", "x": 4, "y": 3 },
+    { "type": "wall", "look": "coral", "x": 6, "y": 3 },
+    { "type": "wall", "look": "coral", "x": 0, "y": 4 },
+    { "type": "wall", "look": "rock", "x": 6, "y": 4 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "gear", "x": 0, "y": 0 },
+      { "type": "wall", "look": "coral", "x": 5, "y": 0 },
+      { "type": "wall", "look": "rock", "x": 6, "y": 0 },
+      { "type": "wall", "look": "coral", "x": 0, "y": 1 },
+      { "type": "wall", "look": "rock", "x": 1, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 2, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 3, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 5, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 6, "y": 1 },
+      { "type": "wall", "look": "coral", "x": 0, "y": 2 },
+      { "type": "charger", "x": 2, "y": 2 },
+      { "type": "wall", "look": "coral", "x": 3, "y": 2 },
+      { "type": "wall", "look": "rock", "x": 5, "y": 2 },
+      { "type": "wall", "look": "coral", "x": 6, "y": 2 },
+      { "type": "wall", "look": "rock", "x": 0, "y": 3 },
+      { "type": "wall", "look": "coral", "x": 2, "y": 3 },
+      { "type": "wall", "look": "rock", "x": 3, "y": 3 },
+      { "type": "wall", "look": "coral", "x": 5, "y": 3 },
+      { "type": "wall", "look": "coral", "x": 6, "y": 3 },
+      { "type": "wall", "look": "coral", "x": 0, "y": 4 },
+      { "type": "wall", "look": "coral", "x": 5, "y": 4 },
+      { "type": "wall", "look": "rock", "x": 6, "y": 4 }
+    ]
+  ],
+  "commands": [ "repeat", "until", "if", "touching", "distance", "forward", "back", "turn_left", "turn_right" ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 5,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear behind you first."
+  },
+  "hints": [ "Trace the path with your finger. What happens at every corner?", "Every long swim ends when Bubbles touches something. Then it turns. Which way?", "Put \"repeat until touching\" inside a bigger loop, then add a turn. How many times should the big loop go?" ],
+  "referenceSolution": [
+    {
+      "repeat": 5,
+      "do": [
+        { "until": { "touching": true }, "do": [ "forward" ] },
+        "turn_right"
+      ]
+    }
+  ],
+  "bonusSolution": [
+    "back",
+    "forward",
+    {
+      "repeat": 5,
+      "do": [
+        { "until": { "touching": true }, "do": [ "forward" ] },
+        "turn_right"
+      ]
+    }
+  ]
+}

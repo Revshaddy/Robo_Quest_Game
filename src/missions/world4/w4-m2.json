@@ -1,0 +1,78 @@
+{
+  "id": "w4-m2",
+  "world": 4,
+  "type": "practice",
+  "title": "This Bin or That Bin?",
+  "goal": "Put it in the bin with the same color and shape.",
+  "goalPictures": [ "can:red", "bottle:blue", "bin" ],
+  "skill": "If / else: choose one of two ways",
+  "learned": "\"If, else\" always picks one of two ways. The robot decides by looking.",
+  "grid": { "width": 5, "height": 5 },
+  "start": { "x": 0, "y": 2, "facing": "east" },
+  "objects": [
+    { "type": "wall", "look": "building", "x": 0, "y": 0 },
+    { "type": "wall", "look": "cone", "x": 2, "y": 0 },
+    { "type": "wall", "look": "building", "x": 4, "y": 0 },
+    { "type": "wall", "look": "cone", "x": 0, "y": 1 },
+    { "type": "bin", "look": "bin", "color": "red", "x": 2, "y": 1 },
+    { "type": "wall", "look": "cone", "x": 4, "y": 1 },
+    { "type": "item", "look": "can", "color": "red", "x": 2, "y": 2 },
+    { "type": "gear", "x": 4, "y": 2 },
+    { "type": "wall", "look": "building", "x": 0, "y": 3 },
+    { "type": "bin", "look": "bin", "color": "blue", "x": 2, "y": 3 },
+    { "type": "wall", "look": "building", "x": 4, "y": 3 },
+    { "type": "wall", "look": "cone", "x": 0, "y": 4 },
+    { "type": "wall", "look": "building", "x": 2, "y": 4 },
+    { "type": "wall", "look": "cone", "x": 4, "y": 4 }
+  ],
+  "moreRounds": [
+    [
+      { "type": "wall", "look": "building", "x": 0, "y": 0 },
+      { "type": "wall", "look": "cone", "x": 2, "y": 0 },
+      { "type": "wall", "look": "building", "x": 4, "y": 0 },
+      { "type": "wall", "look": "cone", "x": 0, "y": 1 },
+      { "type": "bin", "look": "bin", "color": "red", "x": 2, "y": 1 },
+      { "type": "wall", "look": "cone", "x": 4, "y": 1 },
+      { "type": "item", "look": "bottle", "color": "blue", "x": 2, "y": 2 },
+      { "type": "gear", "x": 4, "y": 2 },
+      { "type": "wall", "look": "building", "x": 0, "y": 3 },
+      { "type": "bin", "look": "bin", "color": "blue", "x": 2, "y": 3 },
+      { "type": "wall", "look": "building", "x": 4, "y": 3 },
+      { "type": "wall", "look": "cone", "x": 0, "y": 4 },
+      { "type": "wall", "look": "building", "x": 2, "y": 4 },
+      { "type": "wall", "look": "cone", "x": 4, "y": 4 }
+    ]
+  ],
+  "commands": [ "if_else", "color", "repeat", "forward", "back", "turn_left", "turn_right", "pick_up", "drop" ],
+  "success": [
+    { "check": "delivered" }
+  ],
+  "stars": {
+    "maxBlocks": 9,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too, in both rounds."
+  },
+  "hints": [ "What is different in round 1 and round 2?", "Drive onto the item and look at its color before you turn.", "Use \"if color is red, turn left, else turn right\". After that, both ways need the same steps. Which steps?" ],
+  "referenceSolution": [
+    "forward",
+    "forward",
+    { "if": { "color": "red" }, "do": [ "turn_left" ], "else": [ "turn_right" ] },
+    "pick_up",
+    "forward",
+    "drop"
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 4,
+      "do": [ "forward" ]
+    },
+    {
+      "repeat": 2,
+      "do": [ "back" ]
+    },
+    { "if": { "color": "red" }, "do": [ "turn_left" ], "else": [ "turn_right" ] },
+    "pick_up",
+    "forward",
+    "drop"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "w6-m1",
+  "world": 6,
+  "type": "learn",
+  "title": "Stop in Time",
+  "goal": "Drive while the path is clear. Stop at the charger.",
+  "goalPictures": [
+    "robot",
+    "rubble",
+    "charger"
+  ],
+  "skill": "While loops",
+  "learned": "Ember checked the distance again and again while driving.",
+  "mode": "blocks",
+  "arena": {
+    "width": 200,
+    "height": 140
+  },
+  "start": { "x": 30, "y": 70, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 130, "y": 30, "w": 20, "h": 80 },
+    { "type": "charger", "x": 103, "y": 70 }
+  ],
+  "commands": [
+    "drive_cm",
+    "distance"
+  ],
+  "success": [
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 2,
+    "bonus": { "check": "timeUnder", "seconds": 8 },
+    "bonusText": "Finish each round in under 8 seconds."
+  },
+  "hints": [
+    "Look at each round. What changes?",
+    "Ember can measure how far away the rubble is. When is it close enough to stop?",
+    "Use \"while distance > 20\". What small move goes inside?"
+  ],
+  "referenceSolution": [
+    "while robot.distance() > 20:",
+    "    robot.drive_cm(5)"
+  ],
+  "bonusSolution": [
+    "while robot.distance() > 20:",
+    "    robot.drive_cm(5)"
+  ],
+  "tools": [
+    "while",
+    "math"
+  ],
+  "moreRounds": [
+    {
+      "objects": [
+        { "type": "wall", "x": 180, "y": 30, "w": 20, "h": 80 },
+        { "type": "charger", "x": 153, "y": 70 }
+      ]
+    },
+    {
+      "objects": [
+        { "type": "wall", "x": 100, "y": 30, "w": 20, "h": 80 },
+        { "type": "charger", "x": 73, "y": 70 }
+      ]
+    }
+  ]
+}

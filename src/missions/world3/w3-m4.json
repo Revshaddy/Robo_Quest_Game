@@ -1,0 +1,54 @@
+{
+  "id": "w3-m4",
+  "world": 3,
+  "type": "fix",
+  "title": "Around the Wreck",
+  "goal": "Fix it: get all the shells and swim back home.",
+  "goalPictures": [ "wrench", "shell", "charger" ],
+  "skill": "Nested loops: a loop inside a loop",
+  "learned": "A loop can live inside another loop. The small loop swims one side. The big loop does all four.",
+  "grid": { "width": 5, "height": 5 },
+  "start": { "x": 0, "y": 0, "facing": "east" },
+  "objects": [
+    { "type": "charger", "x": 0, "y": 0 },
+    { "type": "toy", "look": "shell", "x": 3, "y": 0 },
+    { "type": "gear", "x": 4, "y": 0 },
+    { "type": "wall", "look": "rock", "x": 1, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 2, "y": 1 },
+    { "type": "wall", "look": "coral", "x": 4, "y": 1 },
+    { "type": "wall", "look": "rock", "x": 1, "y": 2 },
+    { "type": "wall", "look": "rock", "x": 2, "y": 2 },
+    { "type": "toy", "look": "shell", "x": 0, "y": 3 },
+    { "type": "toy", "look": "shell", "x": 3, "y": 3 },
+    { "type": "wall", "look": "coral", "x": 2, "y": 4 },
+    { "type": "wall", "look": "rock", "x": 4, "y": 4 }
+  ],
+  "commands": [ "repeat", "forward", "back", "turn_left", "turn_right" ],
+  "success": [
+    { "check": "collectedAll", "type": "toy" },
+    { "check": "atCharger" }
+  ],
+  "stars": {
+    "maxBlocks": 4,
+    "bonus": { "check": "collectedAll", "type": "gear" },
+    "bonusText": "Get the gold gear too."
+  },
+  "hints": [ "Press Run. Where does Bubbles bump? How long is one side of the square?", "The big loop counts the sides. The small loop counts the squares on one side.", "Four sides is right. Count the squares from home to the first shell. Does the small loop match?" ],
+  "starter": [
+    { "repeat": 4, "do": [ { "repeat": 2, "do": [ "forward" ] }, "turn_right" ] }
+  ],
+  "referenceSolution": [
+    { "repeat": 4, "do": [ { "repeat": 3, "do": [ "forward" ] }, "turn_right" ] }
+  ],
+  "bonusSolution": [
+    {
+      "repeat": 4,
+      "do": [ "forward" ]
+    },
+    {
+      "repeat": 4,
+      "do": [ "back" ]
+    },
+    { "repeat": 4, "do": [ { "repeat": 3, "do": [ "forward" ] }, "turn_right" ] }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "w6-m6",
+  "world": 6,
+  "type": "challenge",
+  "title": "Lost in the Maze",
+  "goal": "Find the rescue kit in the maze and pick it up.",
+  "goalPictures": [
+    "rubble",
+    "kit",
+    "gripper"
+  ],
+  "skill": "Navigating a maze",
+  "learned": "You solved a maze with one rule. The same program works in many mazes.",
+  "mode": "python",
+  "arena": {
+    "width": 200,
+    "height": 160
+  },
+  "start": { "x": 20, "y": 20, "heading": 90 },
+  "objects": [
+    { "type": "wall", "x": 0, "y": 38, "w": 42, "h": 4 },
+    { "type": "wall", "x": 118, "y": 38, "w": 44, "h": 4 },
+    { "type": "wall", "x": 38, "y": 78, "w": 44, "h": 4 },
+    { "type": "wall", "x": 38, "y": 118, "w": 84, "h": 4 },
+    { "type": "wall", "x": 78, "y": 0, "w": 4, "h": 82 },
+    { "type": "wall", "x": 118, "y": 38, "w": 4, "h": 84 },
+    { "type": "wall", "x": 158, "y": 38, "w": 4, "h": 122 },
+    { "type": "pad", "color": "green", "x": 126, "y": 46, "w": 28, "h": 28 },
+    { "type": "item", "x": 140, "y": 60, "look": "kit" }
+  ],
+  "commands": [
+    "drive_cm",
+    "turn_deg",
+    "distance",
+    "touching",
+    "color",
+    "heading",
+    "pick_up"
+  ],
+  "success": [
+    { "check": "holdingAll" }
+  ],
+  "stars": {
+    "maxBlocks": 6,
+    "bonus": { "check": "drivenUnder", "cm": 1300 },
+    "bonusText": "Drive no more than 1300 cm in each round."
+  },
+  "hints": [
+    "If you walk through a maze with one hand on the wall, where do you end up?",
+    "Each hall is 40 cm wide. At every square, try right first. If it is blocked, try the next way.",
+    "Repeat while the color is not green: turn right 90. While the distance is less than 30, turn left 90. Then what?"
+  ],
+  "referenceSolution": [
+    "while robot.color() != \"green\":",
+    "    robot.turn_deg(90)",
+    "    while robot.distance() < 30:",
+    "        robot.turn_deg(-90)",
+    "    robot.drive_cm(40)",
+    "robot.pick_up()"
+  ],
+  "bonusSolution": [
+    "while robot.color() != \"green\":",
+    "    robot.turn_deg(90)",
+    "    while robot.distance() < 30:",
+    "        robot.turn_deg(-90)",
+    "    robot.drive_cm(40)",
+    "robot.pick_up()"
+  ],
+  "moreRounds": [
+    {
+      "start": { "x": 20, "y": 20, "heading": 180 },
+      "objects": [
+        { "type": "wall", "x": 78, "y": 38, "w": 44, "h": 4 },
+        { "type": "wall", "x": 0, "y": 78, "w": 82, "h": 4 },
+        { "type": "wall", "x": 118, "y": 78, "w": 44, "h": 4 },
+        { "type": "wall", "x": 158, "y": 118, "w": 42, "h": 4 },
+        { "type": "wall", "x": 38, "y": 0, "w": 4, "h": 42 },
+        { "type": "wall", "x": 38, "y": 118, "w": 4, "h": 42 },
+        { "type": "wall", "x": 78, "y": 38, "w": 4, "h": 44 },
+        { "type": "wall", "x": 78, "y": 118, "w": 4, "h": 42 },
+        { "type": "wall", "x": 118, "y": 78, "w": 4, "h": 44 },
+        { "type": "wall", "x": 158, "y": 0, "w": 4, "h": 82 },
+        { "type": "pad", "color": "green", "x": 46, "y": 126, "w": 28, "h": 28 },
+        { "type": "item", "x": 60, "y": 140, "look": "kit" }
+      ]
+    }
+  ],
+  "timeLimit": 200
+}
