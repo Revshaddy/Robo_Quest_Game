@@ -17,6 +17,8 @@ export interface MissionProgress {
   /** Free Play only: what the player placed on the floor */
   objects?: Thing[];
   course?: CourseThing[];
+  /** when this last changed, to find the newest copy when two devices are used */
+  at?: number;
 }
 export interface Settings {
   voice: boolean;
@@ -34,9 +36,14 @@ export interface Saved {
   look: Look;
   settings: Settings;
   missions: Record<string, MissionProgress>;
+  /** worlds that are open from the start; set for students in a class */
+  open?: number[];
 }
 
 const KEY = 'robot-quest';
+/** A student in a class has a separate record, so "Try It" progress on a shared device stays apart. */
+const CLASS_KEY = 'robot-quest-student';
+let key = KEY;
 const NO_STARS: Stars = { goal: false, blocks: false, bonus: false };
 const fresh = (): Saved => ({
   version: 1,
@@ -54,8 +61,8 @@ const fresh = (): Saved => ({
 function load(): Saved {
   const base = fresh();
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    if (raw?.version === 1) return { ...base, look: { ...base.look, ...raw.look }, missions: raw.missions ?? {}, settings: { ...base.settings, ...raw.settings } };
+    const raw = JSON.parse(localStorage.getItem(key) ?? 'null');
+    if (raw?.version === 1) return { ...base, look: { ...base.look, ...raw.look }, missions: raw.missions ?? {}, settings: { ...base.settings, ...raw.settings }, open: raw.open };
   } catch {
     // Storage is blocked or damaged: play on without it.
   }
@@ -68,7 +75,7 @@ const listeners = new Set<() => void>();
 function update(change: Partial<Saved>) {
   data = { ...data, ...change };
   try {
-    localStorage.setItem(KEY, JSON.stringify(data));
+    localStorage.setItem(key, JSON.stringify(data));
   } catch {
     // Storage is full or blocked: progress lasts until the page closes.
   }
@@ -85,7 +92,52 @@ export const useSaved = () =>
 export const progressOf = (s: Saved, id: string): MissionProgress => s.missions[id] ?? { stars: NO_STARS, attempts: 0, failStreak: 0 };
 
 export function saveMission(id: string, change: Partial<MissionProgress>) {
-  update({ missions: { ...data.missions, [id]: { ...progressOf(data, id), ...change } } });
+  changed.add(id);
+  update({ missions: { ...data.missions, [id]: { ...progressOf(data, id), ...change, at: Date.now() } } });
+}
+
+const changed = new Set<string>();
+/** Missions saved since the last call. */
+export function changedMissions() {
+  const ids = [...changed];
+  changed.clear();
+  return ids;
+}
+export const onSaved = (l: () => void) => void listeners.add(l);
+
+/** Switches between a student in a class and "Try It". `clear` starts the student's record anew. */
+export function playAs(student: string | null, clear = false) {
+  changed.clear();
+  const { settings } = data;
+  key = student ? CLASS_KEY : KEY;
+  if (!student || clear) {
+    try {
+      localStorage.removeItem(CLASS_KEY);
+    } catch {
+      // Storage is blocked.
+    }
+  }
+  data = load();
+  // Sound and motion choices belong to the device. A teacher opens worlds for students.
+  update({ settings: { ...(student && !clear ? data.settings : settings), unlockAll: student ? false : data.settings.unlockAll } });
+}
+export const setOpenWorlds = (open: number[]) => {
+  if (String(open) !== String(data.open)) update({ open });
+};
+
+/** Joins what the class has with what is on this device: stars add up, and the newest work wins. */
+export function mergeFromClass(theirs: Record<string, MissionProgress>) {
+  const missions = { ...data.missions };
+  for (const [id, their] of Object.entries(theirs)) {
+    const mine = missions[id];
+    const [newer, older] = mine && (mine.at ?? 0) > (their.at ?? 0) ? [mine, their] : [their, mine ?? their];
+    missions[id] = {
+      ...newer,
+      attempts: Math.max(newer.attempts, older.attempts),
+      stars: { goal: newer.stars.goal || older.stars.goal, blocks: newer.stars.blocks || older.stars.blocks, bonus: newer.stars.bonus || older.stars.bonus },
+    };
+  }
+  update({ missions });
 }
 
 /** Stars add up across attempts; they are never taken away. */
@@ -112,7 +164,7 @@ export function isOpen(s: Saved, id: string): boolean {
   if (i < 0) return false;
   if (progressOf(s, id).stars.goal) return true;
   const first = ALL[i - 1]?.world !== ALL[i]!.world;
-  if (first && STARTING_WORLDS.includes(ALL[i]!.world)) return true;
+  if (first && (s.open ?? STARTING_WORLDS).includes(ALL[i]!.world)) return true;
   return progressOf(s, ALL[i - 1]!.id).stars.goal;
 }
 

@@ -5,6 +5,7 @@ import { hasSandbox, missionsInWorld, WORLDS } from '../missions';
 import { THEMES } from '../render/themes';
 import { isOpen, useSaved } from '../store/progress';
 import { totalStars, worldDone, worldStars } from '../store/rewards';
+import { SavedState } from './SavedState';
 import { CogIcon, HomeIcon, LockIcon, Robot, Star } from './Icons';
 import { go } from './route';
 
@@ -21,6 +22,7 @@ export function WorldsScreen({ onSettings }: { onSettings: () => void }) {
         </button>
         <button className="btn round" aria-label={t('nav.settings')} onClick={onSettings}><CogIcon /></button>
       </header>
+      <SavedState />
       <ul className="world-cards">
         {WORLDS.map((w) => {
           const first = missionsInWorld(w)[0]!;

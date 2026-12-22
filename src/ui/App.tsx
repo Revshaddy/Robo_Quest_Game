@@ -17,6 +17,13 @@ const MissionScreen = lazy(loadMission);
 const FreeScreen = lazy(() => import('./FreeScreen'));
 const CourseScreen = lazy(() => import('./CourseScreen'));
 const CourseFreeScreen = lazy(() => import('./CourseFreeScreen'));
+const JoinScreen = lazy(() => import('./JoinScreen'));
+const TeacherScreen = lazy(() => import('./TeacherScreen'));
+const SkillsScreen = lazy(() => import('./SkillsScreen'));
+const PrivacyScreen = lazy(() => import('./PrivacyScreen'));
+
+/** Pages for grown-ups also work on a phone. */
+const forPhones = (route: string) => /^(teacher|skills|privacy|class-.+)$/.test(route);
 
 class Catch extends Component<{ children: ReactNode }, { broken: boolean }> {
   state = { broken: false };
@@ -53,6 +60,10 @@ function Screen({ onSettings }: { onSettings: () => void }) {
 
   if (route === 'worlds') return <WorldsScreen onSettings={onSettings} />;
   if (route === 'garage') return <GarageScreen />;
+  if (route === 'join') return <JoinScreen />;
+  if (route === 'teacher' || page === 'class') return <TeacherScreen classId={page === 'class' ? id : undefined} />;
+  if (route === 'skills') return <SkillsScreen />;
+  if (route === 'privacy') return <PrivacyScreen />;
   const free = page === 'free' && (worldDone(saved, world) || saved.settings.unlockAll);
   const sandbox = free ? sandboxFor(world) : undefined;
   const course = free ? courseSandboxFor(world) : undefined;
@@ -71,6 +82,7 @@ export function App() {
   const [narrow, setNarrow] = useState(() => innerWidth < 768);
   const [anyway, setAnyway] = useState(false);
   const { settings: s } = useSaved();
+  const route = useRoute();
 
   // Browsers allow sound only after the first tap or key press.
   useEffect(() => {
@@ -97,7 +109,7 @@ export function App() {
     document.documentElement.classList.toggle('calm', s.lessMotion);
   }, [s.lessMotion]);
 
-  if (narrow && !anyway) {
+  if (narrow && !anyway && !forPhones(route)) {
     return (
       <main className="notice">
         <Sprite name="robot" />

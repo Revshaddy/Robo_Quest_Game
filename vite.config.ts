@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { CLASS_URL } from './src/class/config';
 
-/** Only in the built site: blocks every request to other companies' servers. */
+/** Only in the built site: blocks every request to other companies' servers, except the class database. */
 const contentSecurityPolicy: Plugin = {
   name: 'content-security-policy',
   apply: (_, { command, mode }) => command === 'build' && mode !== 'preview-link',
@@ -13,7 +14,7 @@ const contentSecurityPolicy: Plugin = {
       attrs: {
         'http-equiv': 'Content-Security-Policy',
         content:
-          "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
+          `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ${CLASS_URL}; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`,
       },
     },
   ],

@@ -38,3 +38,13 @@
 | 34 | The story and results are not read aloud by themselves in Worlds 5–8. The button is still there | Suits older players better |
 | 35 | Worlds 5 and 7 are also open from the start | They are the first worlds for ages 11–13 and 14–17 |
 | 36 | The rescue robot and kit use a white cross on green or a green cross on white | A red cross on white is a protected emblem |
+| 37 | Students do not get database accounts. They call four server functions with a random token. Teachers use Supabase sign-in | A student has no way to ask for a table at all, so there is less to get wrong |
+| 38 | Tables are in a schema that Supabase does not offer on the web, and also have row-level security | Two separate walls |
+| 39 | To return, a student picks the parts of their nickname from lists. The game does not show who is in a class | A class code alone should not reveal other students |
+| 40 | After 5 wrong picture secrets, that student waits 5 minutes, then longer each time, up to an hour. After 40 wrong codes in 10 minutes, that network waits | There are only 20,736 picture secrets. A whole school may share one network address |
+| 41 | Class codes have no vowels and no look-alike characters | No accidental words, fewer typing mistakes |
+| 42 | A student on a shared device has a separate record from Try It, removed at sign-out | The next child should not see it, and Try It progress is not mixed into a class |
+| 43 | When two devices disagree, stars add up and the newest program wins | Nobody loses a star |
+| 44 | No Supabase library: a small file sends the few requests needed | Keeps the first mission fast, and the tests can use the very same requests |
+| 45 | The database tests run the real setup file in PGlite, a real Postgres engine | The rules are tested, not imitated |
+| 46 | Old classes are deleted every night, and also whenever a teacher opens the dashboard | A free project may be asleep at night |

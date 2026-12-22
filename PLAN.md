@@ -29,6 +29,8 @@
 | `src/missions/` | One JSON file per mission |
 | `src/render/` | Canvas art and animation |
 | `src/audio/` | Sound effects, music and read-aloud |
+| `src/class/` | Joining a class, sending progress, teacher sign-in |
+| `supabase/` | The class database and its security rules, as one file |
 | `src/store/` | Progress and settings saved on the device |
 | `src/i18n/` | All interface text |
 | `src/ui/` | React screens |
@@ -40,17 +42,19 @@
 
 - `settings`: voice, effects, music, reduced motion, all missions open
 - `look`: chosen robot color and extra
+- `open`: worlds open from the start, for students in a class
 - `missions[id]`: goal / blocks / bonus stars, attempts, failed runs in a row, latest program, chosen parts, Python text, and the Free Play floor
 
-**In Supabase (Phase 3)**, with row-level security on every table:
+**In Supabase**, in the schema `quest`, with row-level security on every table (`supabase/setup.sql`):
 
 | Table | Main fields |
 |---|---|
 | `approved_teachers` | email |
-| `classes` | id, teacher_id, code, age_band, closed, last_activity |
-| `students` | id, class_id, nickname, secret_hash, unlocked_worlds, last_activity |
-| `progress` | student_id, mission_id, stars, attempts, fail_streak, latest_code, updated_at |
-| `join_attempts` | class code or student, count, window (for limiting guesses) |
+| `classes` | teacher, name, code, age band, closed, last activity |
+| `students` | class, nickname, secret as a hash, wrong tries, locked until, unlocked worlds, last activity |
+| `student_sessions` | token as a hash, student, last used |
+| `progress` | student, mission, stars, attempts, failed runs in a row, latest work, updated |
+| `wrong_guesses` | scrambled network address, time (kept for a day) |
 
 Class codes and picture secrets are checked only by server functions. The device record is the working copy; sync uploads it when a connection is available.
 
@@ -63,7 +67,7 @@ Class codes and picture secrets are checked only by server functions. The device
 - [x] Mission screen: goal, read-aloud, Run, Step, Stop, Reset, feedback, hints, stars
 - [x] World 1: six missions, simple Build Bay (wheels), Jojo, workshop art, sound
 - [x] Unit, mission and browser tests
-- [ ] Live web link: private preview made; GitHub Pages waits for a repository
+- [x] Live web link on GitHub Pages
 - [ ] Tried by hand on a real tablet and laptop (owner)
 
 ### Phase 2: Block worlds
@@ -72,9 +76,10 @@ Class codes and picture secrets are checked only by server functions. The device
 - [x] Color-sorting world uses shapes and labels as well as color
 
 ### Phase 3: Classes
-- [ ] Needs from the owner: a Supabase project and the first teacher's email
-- [ ] Student sign-in, sync, teacher dashboard, deletion and 12-month clean-up, privacy page, `PRIVACY-REVIEW.md`
-- [ ] Data-access tests and both full journeys
+- [x] Student sign-in, sync, teacher dashboard, deletion and 12-month clean-up, privacy page, `PRIVACY-REVIEW.md`
+- [x] Data-access tests and both full journeys, against a real Postgres database inside the tests
+- [ ] Set up in the owner's Supabase project, and checked there with a real sign-in email
+- [ ] Printing Hands-On Cards from the dashboard comes with the cards in Phase 5
 
 ### Phase 4: Python worlds
 - [x] Continuous two-wheel simulator with seeded noise, sensors, encoders, scan

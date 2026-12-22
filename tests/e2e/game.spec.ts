@@ -5,7 +5,7 @@ import { ALL, blockCount, button, mission, open, palette, prepare, tap, tapProgr
 test('a new player goes from the start screen to a first win with only the pointed-at buttons', async ({ page }) => {
   const problems = await prepare(page, { music: true });
   await page.goto('./');
-  await button(page, 'Play').click();
+  await button(page, 'Try It').click();
   await page.getByRole('button', { name: /^Toy Workshop/ }).click();
   await expect(page.getByRole('button', { name: /^Mission 2.*Locked/ })).toBeVisible();
   await page.getByRole('button', { name: /^Mission 1/ }).click();

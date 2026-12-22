@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useHasVoice } from '../audio/speech';
 import { t } from '../i18n';
 import { eraseProgress, setSettings, useSaved, type Settings } from '../store/progress';
+import { useSession } from '../class/student';
 import { CloseIcon } from './Icons';
 import { Modal } from './Modal';
 
@@ -18,6 +19,7 @@ function Toggle({ name, label }: { name: keyof Settings; label: string }) {
 export function SettingsDialog({ onClose }: { onClose: () => void }) {
   const [asking, setAsking] = useState(false);
   const voice = useHasVoice();
+  const student = useSession();
   return (
     <Modal label={t('settings.title')} onClose={onClose}>
       <div className="modal-head">
@@ -29,11 +31,11 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
       <Toggle name="effects" label={t('settings.effects')} />
       <Toggle name="music" label={t('settings.music')} />
       <Toggle name="lessMotion" label={t('settings.motion')} />
-      <h3>{t('settings.grownups')}</h3>
-      <Toggle name="unlockAll" label={t('settings.unlock')} />
+      {!student && <h3>{t('settings.grownups')}</h3>}
+      {!student && <Toggle name="unlockAll" label={t('settings.unlock')} />}
       <p className="note">{t('settings.keys')}</p>
-      <p className="note">{t('settings.privacy')}</p>
-      {asking ? (
+      <p className="note">{student ? t('settings.privacyClass', { name: student.nickname }) : t('settings.privacyTry')}</p>
+      {student ? null : asking ? (
         <div className="confirm" role="alert">
           <p>{t('settings.eraseSure')}</p>
           <div className="row">

@@ -1,6 +1,8 @@
 # Robot Quest
 
-A browser game that teaches coding and robotics. **So far (Phases 1, 2 and 4):** eight worlds with 48 missions, from picture blocks to real Python. Each world has a Free Play area. There is also a Robot Garage with badges. Classes and the teacher dashboard (Phase 3) are still to come.
+A browser game that teaches coding and robotics. **So far (Phases 1 to 4):** eight worlds with 48 missions, from picture blocks to real Python. Each world has a Free Play area. There is also a Robot Garage with badges. Students can join a class with a code, and teachers follow their progress on a dashboard.
+
+**Play it:** https://revshaddy.github.io/Robo_Quest_Game/
 
 | World | Robot | Ages | Main ideas |
 |---|---|---|---|
@@ -26,6 +28,24 @@ A browser game that teaches coding and robotics. **So far (Phases 1, 2 and 4):**
 - `npm test` checks the rules and every mission (seconds).
 - `npm run test:e2e` plays every mission in a real browser at three screen sizes (a few minutes). If a dev server is already running, set `DEV_URL` to its address first. The first time, run `npx playwright install chromium`.
 
+## Set up classes (once)
+
+Classes use a [Supabase](https://supabase.com) project. Its address and public key are in `src/class/config.ts`. Never put the "secret" key anywhere in this project.
+
+1. In Supabase, open **SQL Editor**, paste all of [`supabase/setup.sql`](supabase/setup.sql) and press **Run**. It can be run again safely.
+2. Approve a teacher. In the same editor, run this with the real address in small letters:
+   `insert into quest.approved_teachers values ('teacher@example.com');`
+   To remove a teacher, run `delete from quest.approved_teachers where email = 'teacher@example.com';`
+3. Open **Authentication → URL Configuration**. Set **Site URL** to the game's address, and add the same address under **Redirect URLs**.
+
+### Teacher emails
+
+Supabase's own email service sends only to members of your Supabase team, and only 2 emails an hour. That is enough for one or two teachers who are in the team. For more teachers, connect an email service under **Authentication → Emails → SMTP Settings**.
+
+### Keep it awake
+
+A free Supabase project pauses after about a week without use, and Supabase emails a warning first. While it is paused, students can still play and their progress waits on their device. Open the project in Supabase and restore it.
+
 ## Publish it with GitHub Pages
 
 1. Create an empty repository on GitHub, for example `robot-quest`.
@@ -39,7 +59,8 @@ Every later push to `main` tests and republishes the game. The site address is p
 
 - **Settings → Open all missions** unlocks everything. **Erase progress** gives the next child a fresh start.
 - The first Python mission downloads about 13 MB (Python itself). After that the browser usually keeps it.
-- Progress is saved only on that device, in that browser.
+- In **Try It**, progress is saved only on that device, in that browser. In a class, it is also saved in the class database.
+- On a shared device, press **Change player** on the start screen when a student is finished.
 
 ## Known problems
 
